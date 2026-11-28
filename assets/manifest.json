@@ -1,0 +1,408 @@
+{
+  "version": "R01",
+  "players": [
+    {
+      "id": "batter_01",
+      "role": "batter",
+      "front": {
+        "path": "assets/players/home/batter_01/front.png",
+        "source": "a_clean_transparent_background_sprite_sheet_style.png",
+        "size": [
+          452,
+          456
+        ],
+        "crop": [
+          60,
+          0,
+          570,
+          459
+        ]
+      },
+      "back": {
+        "path": "assets/players/home/batter_01/back.png",
+        "source": "a_clean_transparent_background_sprite_sheet_style.png",
+        "size": [
+          420,
+          436
+        ],
+        "crop": [
+          60,
+          459,
+          570,
+          887
+        ]
+      }
+    },
+    {
+      "id": "batter_02",
+      "role": "batter",
+      "front": {
+        "path": "assets/players/home/batter_02/front.png",
+        "source": "a_clean_transparent_background_sprite_sheet_style.png",
+        "size": [
+          419,
+          459
+        ],
+        "crop": [
+          640,
+          0,
+          1120,
+          461
+        ]
+      },
+      "back": {
+        "path": "assets/players/home/batter_02/back.png",
+        "source": "a_clean_transparent_background_sprite_sheet_style.png",
+        "size": [
+          393,
+          433
+        ],
+        "crop": [
+          640,
+          460,
+          1120,
+          887
+        ]
+      }
+    },
+    {
+      "id": "batter_03",
+      "role": "batter",
+      "front": {
+        "path": "assets/players/home/batter_03/front.png",
+        "source": "a_clean_transparent_background_sprite_sheet_style.png",
+        "size": [
+          488,
+          463
+        ],
+        "crop": [
+          1210,
+          0,
+          1774,
+          460
+        ]
+      },
+      "back": {
+        "path": "assets/players/home/batter_03/back.png",
+        "source": "a_clean_transparent_background_sprite_sheet_style.png",
+        "size": [
+          437,
+          442
+        ],
+        "crop": [
+          1210,
+          450,
+          1774,
+          887
+        ]
+      }
+    },
+    {
+      "id": "batter_04",
+      "role": "batter",
+      "front": {
+        "path": "assets/players/home/batter_04/front.png",
+        "source": "1000128291.jpg",
+        "size": [
+          461,
+          508
+        ],
+        "crop": [
+          0,
+          0,
+          505,
+          864
+        ]
+      },
+      "back": {
+        "path": "assets/players/home/batter_04/back.png",
+        "source": "1000128293.jpg",
+        "size": [
+          460,
+          514
+        ],
+        "crop": [
+          0,
+          0,
+          505,
+          864
+        ]
+      }
+    },
+    {
+      "id": "batter_05",
+      "role": "batter",
+      "front": {
+        "path": "assets/players/home/batter_05/front.png",
+        "source": "1000128291.jpg",
+        "size": [
+          469,
+          670
+        ],
+        "crop": [
+          505,
+          0,
+          1007,
+          864
+        ]
+      },
+      "back": {
+        "path": "assets/players/home/batter_05/back.png",
+        "source": "1000128293.jpg",
+        "size": [
+          460,
+          702
+        ],
+        "crop": [
+          505,
+          0,
+          1007,
+          864
+        ]
+      }
+    },
+    {
+      "id": "batter_06",
+      "role": "batter",
+      "front": {
+        "path": "assets/players/home/batter_06/front.png",
+        "source": "1000128291.jpg",
+        "size": [
+          524,
+          708
+        ],
+        "crop": [
+          1007,
+          0,
+          1536,
+          864
+        ]
+      },
+      "back": {
+        "path": "assets/players/home/batter_06/back.png",
+        "source": "1000128293.jpg",
+        "size": [
+          511,
+          737
+        ],
+        "crop": [
+          1007,
+          0,
+          1536,
+          864
+        ]
+      }
+    },
+    {
+      "id": "batter_07",
+      "role": "batter",
+      "front": {
+        "path": "assets/players/home/batter_07/front.png",
+        "source": "1000128290.jpg",
+        "size": [
+          455,
+          509
+        ],
+        "crop": [
+          0,
+          0,
+          505,
+          864
+        ]
+      },
+      "back": {
+        "path": "assets/players/home/batter_07/back.png",
+        "source": "1000128292.jpg",
+        "size": [
+          451,
+          492
+        ],
+        "crop": [
+          0,
+          0,
+          505,
+          864
+        ]
+      }
+    },
+    {
+      "id": "batter_08",
+      "role": "batter",
+      "front": {
+        "path": "assets/players/home/batter_08/front.png",
+        "source": "1000128290.jpg",
+        "size": [
+          511,
+          632
+        ],
+        "crop": [
+          505,
+          0,
+          1007,
+          864
+        ]
+      },
+      "back": {
+        "path": "assets/players/home/batter_08/back.png",
+        "source": "1000128292.jpg",
+        "size": [
+          473,
+          688
+        ],
+        "crop": [
+          505,
+          0,
+          1007,
+          864
+        ]
+      }
+    },
+    {
+      "id": "batter_09",
+      "role": "batter",
+      "front": {
+        "path": "assets/players/home/batter_09/front.png",
+        "source": "1000128290.jpg",
+        "size": [
+          535,
+          629
+        ],
+        "crop": [
+          1007,
+          0,
+          1536,
+          864
+        ]
+      },
+      "back": {
+        "path": "assets/players/home/batter_09/back.png",
+        "source": "1000128292.jpg",
+        "size": [
+          506,
+          688
+        ],
+        "crop": [
+          1007,
+          0,
+          1536,
+          864
+        ]
+      }
+    },
+    {
+      "id": "pitcher_01",
+      "role": "pitcher",
+      "assignment": "starter",
+      "front": {
+        "path": "assets/players/home/pitcher_01/front.png",
+        "source": "1000128294.png",
+        "size": [
+          259,
+          251
+        ],
+        "crop": [
+          12,
+          739,
+          272,
+          1024
+        ]
+      },
+      "back": {
+        "path": "assets/players/home/pitcher_01/back.png",
+        "source": "1000128294.png",
+        "size": [
+          260,
+          253
+        ],
+        "crop": [
+          770,
+          724,
+          1027,
+          1024
+        ]
+      }
+    },
+    {
+      "id": "pitcher_02",
+      "role": "pitcher",
+      "assignment": "relief",
+      "front": {
+        "path": "assets/players/home/pitcher_02/front.png",
+        "source": "1000128294.png",
+        "size": [
+          246,
+          262
+        ],
+        "crop": [
+          272,
+          739,
+          502,
+          1024
+        ]
+      },
+      "back": {
+        "path": "assets/players/home/pitcher_02/back.png",
+        "source": "1000128294.png",
+        "size": [
+          237,
+          261
+        ],
+        "crop": [
+          1027,
+          724,
+          1260,
+          1024
+        ]
+      }
+    },
+    {
+      "id": "pitcher_03",
+      "role": "pitcher",
+      "assignment": "closer",
+      "front": {
+        "path": "assets/players/home/pitcher_03/front.png",
+        "source": "1000128294.png",
+        "size": [
+          263,
+          286
+        ],
+        "crop": [
+          502,
+          739,
+          762,
+          1024
+        ]
+      },
+      "back": {
+        "path": "assets/players/home/pitcher_03/back.png",
+        "source": "1000128294.png",
+        "size": [
+          246,
+          303
+        ],
+        "crop": [
+          1260,
+          724,
+          1536,
+          1024
+        ]
+      }
+    }
+  ],
+  "common_parts": [
+    "body",
+    "handL",
+    "handR",
+    "shoeL",
+    "shoeR",
+    "bat",
+    "glove",
+    "ball",
+    "shadow"
+  ],
+  "stadium": {
+    "batting": "assets/stadium/batting.png",
+    "pitching": "assets/stadium/pitching.png",
+    "fielding": null
+  }
+}

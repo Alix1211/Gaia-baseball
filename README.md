@@ -1,23 +1,9 @@
-# GAIA BASEBALL GIRLS
+# GAIA BASEBALL Assets R01
 
-여성 프로야구 구단 육성 게임. 2D PNG 분리 파츠 + 공용 모션, 3D 엔진 및 선수별 GIF 사용 안 함.
+- `assets/players/home/`: 타자 9명(헬멧), 투수 3명(야구모자). 각각 front/back PNG. 선수 번호는 임시 ID이며 타순·이름 확정 아님.
+- `assets/common/`: 기존 R02 공용 파츠 9개, 그대로 복사.
+- `assets/stadium/`: 타격·투구 배경 2개. 부감 수비 배경은 미확보.
+- `assets/manifest.json`: 선수별 파일 경로 및 원본 크롭 정보.
+- `sources/`: 채택한 원본 시트 보존.
 
-## 기준 파일 (로컬 준비 완료, 아직 저장소에 미등록)
-- `GAIA_BASEBALL_MOTION_R03.html`: 타격·투구·달리기 공용 모션 검증본. R03 원본 유지.
-- `GAIA_BASEBALL_ASSETS_R01.zip`: 타자 9명·투수 3명 정면/후면 머리 24장, 공용 파츠 9장, 경기장 2장, manifest와 원본 시트.
-
-## 예정 폴더
-- `assets/players/home/batter_01` ~ `batter_09`: front.png / back.png
-- `assets/players/home/pitcher_01` ~ `pitcher_03`: front.png / back.png
-- `assets/common/`: 공용 파츠
-- `assets/stadium/`: 타격·투구 배경
-- `assets/manifest.json`: 원본 및 크롭 정보
-- `sources/`: 원본 시트
-
-## 확정 제작 원칙
-- 타자는 헬멧, 투수는 야구모자. 구단별 모자와 신발 색상.
-- 팔 없는 부유형 주먹과 탄성 몸통, 코드로 공용 애니메이션.
-- 상대팀 일반 선수는 검은 머리·검은 눈 공용 얼굴, 핵심 선수만 개별 디자인.
-- 수비 부감 경기장과 상대 선수는 미확보. 모바일 실기기 검증 필요.
-
-이 커밋은 초기 인계 문서만 등록하며 이미지와 HTML 업로드 완료를 의미하지 않는다.
+타자 1~3은 앞서 승인한 3인 시트, 4~9는 사용자 제공 JPG, 투수는 사용자 제공 1000128294.png 하단에서 분리. JPG는 검정 배경 제거 후 투명 PNG로 변환했으며 업스케일링하지 않았다. 파츠 이미지에 그림을 새로 그리지 않았다. 공용 애니메이션은 기존 R03 HTML을 계속 사용하며 이번 패키지에는 코드 변경 없음. 선수별 머리 크기가 달라 엔진에서 헬멧 기준 스케일·앵커 보정 필요. 상대팀·수비 부감 배경은 아직 제작하지 않았다.
