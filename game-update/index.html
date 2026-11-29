@@ -1321,10 +1321,10 @@ function judge(){
 function battedType(loft){return loft<=5?'땅볼':loft<23?'라이너':loft<55?'뜬공':'팝플라이'}
 
 function runner(n,b,target){return {n,base:b,from:b,target,progress:0,speed:0,pos:{...B[b]},out:false,done:false,hitBase:0,tagUp:false}}
-function startLive(angle,speed,loft,quality=.55){S.fx=null;S.fieldPose=null;S.outFielder=null;S.flyCatcher=null;S.hrView=null;S.comebackFX=null;if(statsActive()&&S.pitch&&!S.pitch.statStrike){statLine(1-S.half,S.pitcher[1-S.half])['s'+kind]++;S.pitch.statStrike=true;}batSound(quality);phase('live');let a=angle*Math.PI/180,l=loft*Math.PI/180;S.ball={x:0,y:0,z:1,vx:Math.sin(a)*Math.cos(l)*speed,vy:Math.cos(a)*Math.cos(l)*speed,vz:Math.sin(l)*speed,bounced:false,loft,launchSpeed:speed,peak:1};S.original=S.bases.slice();S.errorCandidates=[];S.groundMuffTried=false;S.muffUntil=0;S.errorRun=false;S.batterFC=false;S.groundDP=false;S.lastOutInfo=null;S.runs=[runner(batterId(),0,1)];let forced=true;for(let b=1;b<=3;b++){if(S.bases[b]==null){forced=false;continue}S.runs.push(runner(S.bases[b],b,forced||loft<18?b+1:b))}S.field=formation.map(([x,y,n],i)=>({...pt(x,y),n:i===0?S.pitcher[1-S.half]:n,i}));S.owner=null;S.throwing=null;S.caught=false;S.firstOut=false;S.captionCaughtBy=null;S.captionOuts=S.outs;S.scoreBefore=S.score[S.half];S.diveEnd=-1;S.diveReady=0;S.lastThrow=0;S.relayNext=0;S.lastContest=null;S.carryDest=0;S.runChoice=[];S.canHold=false;S.aiAt=0;relayMode=false;manual=0;zoomG=1.62;camX=800;camY=650;camStamp=clock;active=5;msg('인플레이')}
+function startLive(angle,speed,loft,quality=.55){S.fx=null;S.fieldPose=null;S.outFielder=null;S.flyCatcher=null;S.hrView=null;S.comebackFX=null;if(statsActive()&&S.pitch&&!S.pitch.statStrike){statLine(1-S.half,S.pitcher[1-S.half])['s'+kind]++;S.pitch.statStrike=true;}batSound(quality);phase('live');let a=angle*Math.PI/180,l=loft*Math.PI/180;S.ball={x:0,y:0,z:1,vx:Math.sin(a)*Math.cos(l)*speed,vy:Math.cos(a)*Math.cos(l)*speed,vz:Math.sin(l)*speed,bounced:false,loft,launchSpeed:speed,peak:1};S.original=S.bases.slice();S.errorCandidates=[];S.groundMuffTried=false;S.muffUntil=0;S.errorRun=false;S.batterFC=false;S.groundDP=false;S.lastOutInfo=null;S.runs=[runner(batterId(),0,1)];let forced=true;for(let b=1;b<=3;b++){if(S.bases[b]==null){forced=false;continue}S.runs.push(runner(S.bases[b],b,forced?b+1:b))}S.field=formation.map(([x,y,n],i)=>({...pt(x,y),n:i===0?S.pitcher[1-S.half]:n,i}));S.owner=null;S.throwing=null;S.caught=false;S.firstOut=false;S.captionCaughtBy=null;S.captionOuts=S.outs;S.scoreBefore=S.score[S.half];S.diveEnd=-1;S.diveReady=0;S.lastThrow=0;S.relayNext=0;S.lastContest=null;S.carryDest=0;S.attempted=new Set();S.runChoice=[];S.canHold=false;S.aiAt=0;relayMode=false;manual=0;zoomG=1.62;camX=800;camY=650;camStamp=clock;active=5;msg('인플레이')}
 // R37: automatic base running and throwing judgement
 const AI={safe:.25,cpu:.02,bord:-.50,thr:-.5};
-const throwTimeFrom=(p,f,bag)=>{const d=dist(p,bag);return d/(14.5+traits(f).arm*12.5)+(d>34?.45:0)+.18};
+const throwTimeFrom=(p,f,bag)=>Math.max(.12,dist(p,bag)/(16+traits(f).arm*14));
 function flightTime(b,height=0){return Math.max(0,(b.vz+Math.sqrt(Math.max(0,b.vz*b.vz+19.62*(b.z-height))))/9.81);}
 function ballPoint(){const b=S.ball;let t0=!b.bounced?flightTime(b,0):0;let t=t0>.12?t0:.32,drag=b.bounced?.38:.095,travel=(1-Math.exp(-drag*t))/drag;return {x:b.x+b.vx*travel,y:b.y+b.vy*travel,t0};}
 
@@ -1333,37 +1333,46 @@ function coverReceiver(owner,bag,field){return field.filter(f=>f!==owner).reduce
 function directFieldTime(owner,dest){const bag=B[dest],recv=coverReceiver(owner,bag,S.field);return Math.max(throwTimeFrom(owner,owner,bag),Math.max(0,dist(recv,bag)-baseTouch)/fieldSpeed(recv));}
 function shouldCarry(owner,dest){const bag=B[dest],d=dist(owner,bag),run=Math.max(0,d-baseTouch)/fieldSpeed(owner);return d<=2||((d<=9||run<1.65)&&run<=directFieldTime(owner,dest)+.15);}
 function defenseTime(dest){const bag=B[dest];
- if(S.owner){const o=S.owner,run=Math.max(0,dist(o,bag)-baseTouch)/fieldSpeed(o);return (shouldCarry(o,dest)?run:Math.max(0,.30-(S.t-S.grab))+directFieldTime(o,dest));}
- if(S.throwing){const t=S.throwing;return Math.max(0,t.len-t.t)+.25+throwTimeFrom(t.to,t.recv,bag)}
+ if(S.owner){const o=S.owner,run=Math.max(0,dist(o,bag)-baseTouch)/fieldSpeed(o),prep=Math.max(0,.20-(S.t-S.grab),.24-(S.t-S.lastThrow));return prep+(shouldCarry(o,dest)?run:directFieldTime(o,dest));}
+ if(S.throwing){const t=S.throwing,recv=t.recv;const remaining=Math.max(0,t.len-t.t),pickup=Math.max(0,dist(recv,t.to)-gloveReach(recv))/fieldSpeed(recv),catchTime=Math.max(remaining,pickup);const at=t.via?t.to:t.target;
+  if(!t.via&&t.dest===dest)return Math.max(catchTime,Math.max(0,dist(recv,bag)-baseTouch)/fieldSpeed(recv));
+  const run=Math.max(0,dist(at,bag)-baseTouch)/fieldSpeed(recv),next=coverReceiver(recv,bag,S.field);return catchTime+.24+Math.min(run,Math.max(throwTimeFrom(at,recv,bag),Math.max(0,dist(next,bag)-baseTouch)/fieldSpeed(next)-catchTime));}
  const p=ballPoint();let best=99;
- for(const f of S.field){const tc=Math.max(p.t0,Math.max(0,reactionDelay(f)-S.t)+dist(f,p)/fieldSpeed(f));best=Math.min(best,tc+.30+throwTimeFrom(p,f,bag))}
+ for(const f of S.field){const tc=Math.max(p.t0,Math.max(0,reactionDelay(f)-S.t)+dist(f,p)/fieldSpeed(f));best=Math.min(best,tc+.24+throwTimeFrom(p,f,bag))}
  return best}
-function runnerTime(r,dest){const v=(7.5+grade(r.n)[2]*2.35)*.93;return (r.speed<1?.5:0)+(dest-r.base-r.progress)*27.43/v}
+function runnerTime(r,dest){const g=grade(r.n)[2],v=7.5+g*2.35,a=5.2+g*3.1,v0=Math.min(v,Math.max(0,r.speed)),d=Math.max(0,(dest-r.base-r.progress)*27.43),acc=(v-v0)/a,accDist=(v+v0)*acc/2;return d<=accDist?(Math.sqrt(v0*v0+2*a*d)-v0)/a:acc+(d-accDist)/v;}
+function advanceMargin(r,d){return (userBat()?.65:.50)+(d===4?.30:0)+((S.owner||S.throwing?.dest===d)?.20:0);}
 function autoRun(){
  if(!S.ball||S.t-(S.aiAt||0)<.1)return;S.aiAt=S.t;
- const b=S.ball,cpu=!userBat(),act=S.runs.filter(r=>!r.out&&!r.done).sort((x,y)=>(y.base+y.progress)-(x.base+x.progress));
- if(S.caught){S.runChoice=[];S.canHold=false;for(const r of act){if(r.tagOption&&r.target===r.base&&!r.hold)S.runChoice.push({r,d:r.tagOption,m:0});if(r.target>r.base&&r.progress<.01)S.canHold=true;}return;}
+ const b=S.ball,cpu=!userBat(),act=S.runs.filter(r=>!r.out&&!r.done).sort((x,y)=>y.from-x.from);
+ if(S.caught){S.runChoice=[];S.canHold=false;for(const r of act){if(r.tagOption&&r.target===r.base&&!r.hold&&defenseTime(r.tagOption)-runnerTime(r,r.tagOption)>=AI.bord)S.runChoice.push({r,d:r.tagOption,m:0});if(r.target>r.base&&r.progress<.01)S.canHold=true;}return;}
  const ground=b.bounced||S.owner||S.throwing||S.captionOuts===2;
  let cap=4,choices=[],canHold=false;
  for(const r of act){
-  const floor=Math.min(4,r.base+(r.progress>.01||(!S.caught&&(force(r)||(S.captionOuts===2&&r.base===r.from&&!r.hold)))?1:0));
+  const forced=force(r),committed=r.progress>1e-6;
+  const floor=Math.min(4,r.base+((committed||forced)?1:0));
   let want=floor;
   if(!r.hold&&(r.from===0||ground)){
    for(let d=Math.max(floor,r.base)+1;d<=cap;d++){
     const m=defenseTime(d)-runnerTime(r,d);
-    if(m>=AI.safe||(cpu&&m>=AI.cpu)){want=d;continue}
+    if(m>=advanceMargin(r,d)){want=d;continue}
     if(!cpu&&m>=AI.bord)choices.push({r,d,m});
-    break}
+    break;
+   }
   }
   if(r.pin)want=Math.max(want,r.pin);
+  // A following runner may use the lead runner's vacated base, never a future base
+  // that the leader has not yet committed to leaving. Prevent blocked base loops.
   want=Math.max(floor,Math.min(want,cap));
   r.target=want;
   if(want>floor&&!r.hold)canHold=true;
-  cap=want>=4?4:want-1;
+  const next=Math.min(4,r.base+(want>r.base?1:0));
+  cap=Math.min(cap,next===4?4:next-1);
  }
  S.runChoice=choices;S.canHold=canHold}
-function more(){if(!S.runChoice||!S.runChoice.length)return;runExtra=true;for(const c of S.runChoice){c.r.pin=c.d;c.r.hold=false;c.r.target=Math.max(c.r.target,c.d)}S.runChoice=[]}
-function hold(){if(!S.canHold)return;runExtra=false;if(S.caught){for(const r of S.runs){if(!r.out&&!r.done&&r.progress<.01){r.target=r.base;r.tagOption=0;r.hold=true;r.pin=0;}}S.runChoice=[];S.canHold=false;return;}for(let r of S.runs){r.hold=true;r.pin=0}for(let r of S.runs)r.target=Math.min(r.target,Math.min(4,r.base+(r.progress>.01||force(r)?1:0)));for(let r of S.runs){for(let lead of S.runs)if(!lead.out&&!lead.done&&lead.from>r.from&&lead.target<=r.target)lead.target=Math.min(4,r.target+1)}}
+function more(){if(!S.runChoice?.length)return;runExtra=true;for(const c of S.runChoice){const limit=runnerLimit(c.r);if(c.d>limit)continue;c.r.pin=c.d;c.r.hold=false;c.r.target=Math.max(c.r.target,c.d);}S.runChoice=[]}
+function runnerLimit(r){let cap=4;for(const lead of S.runs){if(lead.from<=r.from||lead.out||lead.done)continue;const next=Math.min(4,lead.base+(lead.target>lead.base?1:0));cap=Math.min(cap,next===4?4:next-1);}return cap;}
+function hold(){if(!S.canHold)return;runExtra=false;if(S.caught){for(const r of S.runs){if(!r.out&&!r.done&&r.progress<.01){r.target=r.base;r.tagOption=0;r.hold=true;r.pin=0;}}S.runChoice=[];S.canHold=false;return;}for(let r of S.runs){r.hold=true;r.pin=0}for(let r of S.runs)r.target=Math.min(r.target,Math.min(4,r.base+(r.progress>.01||force(r)?1:0)));for(let r of S.runs){if(r.out||r.done||!force(r))continue;for(let lead of S.runs)if(!lead.out&&!lead.done&&lead.from>r.from&&force(lead)&&lead.target<=r.target)lead.target=Math.min(4,r.target+1)}}
 function dive(){if(S.t>S.diveReady){S.diveEnd=S.t+.28;S.diveReady=S.t+1.1}}
 function move(f,p,s,dt){let d=dist(f,p);if(d<.001)return;let k=Math.min(1,s*dt/d);f.x+=(p.x-f.x)*k;f.y+=(p.y-f.y)*k;if(k>0)f.movedAt=clock}
 function ground(b,dt){
@@ -1411,8 +1420,26 @@ function throwFlight(f,target){
   const to=pt(target.x+rand(-miss,miss),target.y+rand(-miss,miss));
   return {to,len:Math.max(.12,dist(f,to)/(16+skill.arm*14))};
 }
-function runStep(dt){for(let r of [...S.runs].reverse()){if(r.out||r.done||r.base>=r.target)continue;if(!S.ball.bounced&&!S.caught&&!S.owner&&r.from>0&&S.captionOuts!==2)continue;let next=r.base+1;if(next<4&&S.runs.some(o=>o!==r&&!o.out&&!o.done&&o.base===next&&o.progress<.04))continue;r.speed=Math.min(7.5+grade(r.n)[2]*2.35,r.speed+(5.2+grade(r.n)[2]*3.1)*dt);r.progress+=r.speed*dt/27.43;r.pos=pt(mix(B[r.base].x,B[next].x,clamp(r.progress)),mix(B[r.base].y,B[next].y,clamp(r.progress)));if(r.progress>=1){r.arrivedAt=S.t;r.base=next;r.progress=0;if(r.from===0&&!S.caught&&!S.batterFC&&!(S.errorCandidates||[]).some(e=>e.runner===r&&e.dest<=next))r.hitBase=next;if(next>r.from+1)eventXP(S.half,r.n,'run');if(next===4){r.done=true;S.score[S.half]++}}}}
-// R45: tag-up and time-play scoring share a single out path.
+function runStep(dt){for(let r of [...S.runs].reverse()){
+ if(r.out||r.done||r.base>=r.target)continue;
+ if(!S.ball.bounced&&!S.caught&&!S.owner&&!S.throwing&&r.from>0&&S.captionOuts!==2)continue;
+ let next=r.base+1;
+ if(next<4&&S.runs.some(o=>o!==r&&!o.out&&!o.done&&o.base===next&&o.progress<.04))continue;
+ if(!r.progress&&next>runnerLimit(r))continue;
+ // Optional legs must still be safe at the actual instant of departure, not just
+ // at the preceding AI update. A manual advance request may accept that risk.
+ if(r.progress<=1e-6&&!force(r)&&!(r.pin>=next)&&defenseTime(next)-runnerTime(r,next)<advanceMargin(r,next)){
+  r.target=r.base;r.speed=0;r.tagOption=0;continue;
+ }
+ const g=grade(r.n)[2];r.speed=Math.min(7.5+g*2.35,r.speed+(5.2+g*3.1)*dt);r.progress+=r.speed*dt/27.43;
+ r.pos=pt(mix(B[r.base].x,B[next].x,clamp(r.progress)),mix(B[r.base].y,B[next].y,clamp(r.progress)));
+ if(r.progress>=1){r.arrivedAt=S.t;r.base=next;r.progress=0;r.pos={...B[next]};
+  if(r.from===0&&!S.caught&&!S.batterFC&&!(S.errorCandidates||[]).some(e=>e.runner===r&&e.dest<=next))r.hitBase=next;
+  if(next>r.from+1)eventXP(S.half,r.n,'run');
+  if(next===4){r.done=true;S.score[S.half]++;}
+  if(r.done||r.target<=r.base)r.speed=0;
+ }
+}}
 function retireRunner(r,receiver,thrower=null,dest=0){
  if(!r||r.out||r.done||S.outs>=3)return false;
  const forced=force(r),beforeFirst=r.from===0&&r.base===0;
@@ -1428,9 +1455,9 @@ function tagUpPlan(){
  for(const r of S.runs.slice(1).reverse()){
   if(r.out||r.done)continue;
   const d=r.base+1,margin=defenseTime(d)-runnerTime(r,d);
-  if(d<=cap&&margin>(userBat()?.60:.25)){r.target=d;r.tagUp=true;}
+  if(d<=cap&&margin>=advanceMargin(r,d)){r.target=d;r.tagUp=true;}
   else if(d<=cap&&userBat()&&margin>-.65){r.tagOption=d;}
-  cap=r.target>=4?4:r.target-1;
+  cap=Math.min(cap,r.target>=4?4:r.target-1);
  }
 }
 function settleFieldErrors(){
@@ -1443,7 +1470,14 @@ function settleFieldErrors(){
  }
  return batterError;
 }
-function chooseThrow(){let best=0,bv=-9;for(const r of S.runs){if(r.out||r.done||r.target<=r.base)continue;const d=r.base+1,c=runnerTime(r,d)-defenseTime(d),fo=force(r)&&!S.caught;if(c<AI.thr&&!fo)continue;const v=c+(fo?.9:0)+d*.15-r.progress*.5;if(v>bv){bv=v;best=d}}return best}
+function chooseThrow(){let best=0,bv=-Infinity;
+ for(const r of S.runs){if(r.out||r.done||r.target<=r.base)continue;const d=r.base+1,fo=force(r),c=runnerTime(r,d)-defenseTime(d);
+  if(S.attempted?.has(r.from+':'+d)||c<-.16)continue;
+  // A likely out beats a speculative lead-runner throw. Two outs: take any sure force.
+  const v=Math.min(2.6,c)+(fo?.22:0)+(S.outs<2&&d===4?.80:0)+(S.outs===2&&d===1?.20:0);
+  if(v>bv){bv=v;best=d;}
+ }
+ return best;}
 function endLive(){throwChoice=0;S.relayNext=0;relayMode=false;S.throwing=null;if(S.score[S.half]>S.scoreBefore)playMatchSound('rally',.32);let br=S.runs[0];S.bases=[null,null,null,null];if(S.outs<3)for(let r of S.runs)if(!r.out&&!r.done&&r.base>0)S.bases[r.base]=r.n;let safe=!br.out&&br.base>0,batterError=settleFieldErrors();const hitBase=!S.caught&&!S.batterFC&&!batterError?br.hitBase:0;if(hitBase)S.hits[S.half]++;advanceOrder();
  const result=S.caught?'뜬공 아웃':hitBase?(hitBase>=4?'홈런':hitBase===3?'3루타':hitBase===2?'2루타':'안타'):batterError&&safe?'실책 출루':safe?'야수 선택':'아웃';
  finishPlay(result);announcePlay(result,S.scoreBefore);
@@ -1467,7 +1501,8 @@ function startFieldThrow(owner,dest,field){
  const bag=B[dest];
  const runner=advancingRunner(dest);
  if(!runner||S.outs>=3){if(throwChoice===dest)throwChoice=0;if(S.relayNext===dest)S.relayNext=0;return false;}
- const relayRequested=S.relayNext===0&&(relayMode||dist(owner,bag)>34);
+ const relayRequested=S.relayNext===0&&(relayMode||dist(owner,bag)>34);const manualRelay=relayMode;const secondLeg=S.relayNext===dest;
+ if(!secondLeg)S.attempted?.add(runner.from+':'+dest);
  if(throwChoice===dest)throwChoice=0;S.relayNext=0;relayMode=false;
  const from={...owner};
  if(dist(owner,bag)<=2){
@@ -1481,7 +1516,8 @@ function startFieldThrow(owner,dest,field){
    const candidates=teammates.filter(f=>f!==recv&&f.i>=2&&f.i<=5);
    if(candidates.length){
     const cut=candidates.reduce((a,f)=>dist(f,mid)<dist(a,mid)?f:a);
-    if(dist(cut,mid)<Math.max(13,dist(owner,bag)*.38)){
+    const relayTime=Math.max(throwTimeFrom(owner,owner,mid),dist(cut,mid)/fieldSpeed(cut))+.24+throwTimeFrom(mid,cut,bag);
+    if(dist(cut,mid)<Math.max(13,dist(owner,bag)*.38)&&(manualRelay||relayTime+.10<directFieldTime(owner,dest))){
      target=mid;recv=cut;via=true;msg('중계 송구');
     }
    }
@@ -1534,7 +1570,36 @@ function receiveFieldThrow(dt){
   }
   S.lastContest=t.dest;
  }
- S.owner=receiver;active=receiver.i;S.grab=S.t;S.lastThrow=S.t;S.throwing=null;pruneFieldRequests();lastUI='';
+ S.owner=receiver;active=receiver.i;S.grab=S.t;S.lastThrow=S.t;S.throwing=null;if(!t.via&&runner&&!runner.out&&!runner.done&&runner.target>runner.base&&!force(runner))S.carryDest=t.dest;pruneFieldRequests();lastUI='';
+}
+function coverBases(exclude,b,dt){
+ const assigned=new Set(exclude);const order=[1,2,3,4];
+ const preferred={1:[2,0],2:[3,5],3:[4,5],4:[1,0]};
+ for(const base of order){const bag=B[base],candidates=S.field.filter(f=>!assigned.has(f.i));if(!candidates.length)break;
+  const cost=f=>dist(f,bag)/fieldSpeed(f)-(preferred[base].includes(f.i)?.9:0)+(f.i>=6?2:0);
+  const f=candidates.reduce((a,f)=>cost(f)<cost(a)?f:a);assigned.add(f.i);
+  if(S.t>=reactionDelay(f))move(f,bag,fieldSpeed(f)*.78,dt);
+ }
+ for(const f of S.field){if(assigned.has(f.i)||S.t<reactionDelay(f))continue;
+  const [x,y]=formation[f.i];const dest=f.i>=6?pt(x*.72+b.x*.28,y*.82+b.y*.18):f.i===0?pt(5,10):pt(x*.80,y*.88);
+  move(f,dest,fieldSpeed(f)*.62,dt);
+ }
+}
+function heldForceOut(){
+ const o=S.owner;if(!o||S.outs>=3||S.caught)return false;
+ for(const r of S.runs){if(r.out||r.done||!force(r)||r.target<=r.base)continue;
+  const d=r.base+1;if(dist(o,B[d])>baseTouch)continue;
+  if(retireRunner(r,o,null,d)){S.carryDest=0;S.relayNext=0;S.lastContest=d;S.grab=S.t;S.lastThrow=S.t;msg('직접 아웃!');umpireCall('out');pruneFieldRequests();return true;}
+ }
+ return false;
+}
+function throwBeforeRunner(dt){
+ const t=S.throwing;if(!t||t.via||t.secured||t.t+dt<t.len)return false;
+ const r=advancingRunner(t.dest);if(!r||!force(r))return false;
+ const bag=B[t.dest],f=t.recv;if(dist(f,bag)>baseTouch||dist(f,t.to)>gloveReach(f))return false;
+ const v=Math.min(7.5+grade(r.n)[2]*2.35,r.speed+(5.2+grade(r.n)[2]*3.1)*dt);
+ const arrival=(1-r.progress)*27.43/Math.max(.001,v);
+ return Math.max(0,t.len-t.t)<arrival-1e-7;
 }
 function live(dt){let b=S.ball,fs=S.field;
 if(!S.owner&&!S.throwing){ground(b,dt);if(Math.hypot(b.x,b.y)>fenceRadius){if(!b.bounced&&b.z>fenceHeight){if(playing&&S.half===own())current.homer=true;let runs=S.runs.length;S.score[S.half]=S.scoreBefore+runs;S.hits[S.half]++;advanceOrder();S.hrView={x:b.x,y:b.y,z:b.z,vx:b.vx,vy:b.vy,vz:b.vz};playMatchSound('homeRun',.68);playMatchSound('rally',.22);finishPlay('홈런 · '+runs+'득점');announcePlay('홈런',S.scoreBefore);return}b.vx*=-.32;b.vy*=-.32;b.vz=Math.min(b.vz,0);b.bounced=true;let k=(fenceRadius-.2)/Math.hypot(b.x,b.y);b.x*=k;b.y*=k}
@@ -1547,9 +1612,16 @@ if(userDef()&&Math.hypot(...stick)>.18){
   manual-=dt;
   if(reacting&&S.t>S.diveReady-.74)move(f,look,fieldSpeed(f),dt);
 }
-for(let f of fs){if(f.i===active)continue;let base=({0:1,1:4,2:1,3:2,4:3,5:2})[f.i];let dest=base?B[base]:pt(formation[f.i][0]*.65+b.x*.35,formation[f.i][1]*.8+b.y*.2);if(S.t>=reactionDelay(f))move(f,dest,fieldSpeed(f)*.63,dt)}
+coverBases([active],b,dt);
 if(reacting&&S.t>=(S.muffUntil||0)&&canField(f,b,S.diveEnd>S.t)&&!groundMuff(f,b)){fieldCatchFX(f,b,S.diveEnd>S.t);playMatchSound('fieldMitt',.67);S.owner=f;S.grab=S.t;if(!b.bounced){eventXP(1-S.half,f.n,'fielding');if(dist(f,pt(formation[f.i][0],formation[f.i][1]))>=3)eventXP(1-S.half,f.n,'reaction');S.caught=true;S.flyCatcher=f;S.captionCaughtBy=f.i;S.firstOut=true;S.outs++;if(S.outs===3)S.score[S.half]=S.scoreBefore;recordFieldOut(f);S.runs[0].out=true;gameFX('out');umpireCall('out');for(let r of S.runs.slice(1)){r.target=r.base;r.speed=0;r.pin=0;r.hold=false;}tagUpPlan();msg('플라이 포구')}else msg('포구 · 송구할 루 선택')}}
-autoRun();runStep(dt);pruneFieldRequests();if(S.outs>=3){endLive();return}
+autoRun();
+ // Resolve an existing force before advancing the runners. For a near-simultaneous
+ // throw, compare arrival time only if the receiver is already covering the bag.
+ heldForceOut();
+ let throwAdvanced=false;
+ if(S.outs<3&&throwBeforeRunner(dt)){receiveFieldThrow(dt);throwAdvanced=true;}
+ if(S.outs>=3){endLive();return;}
+ runStep(dt);pruneFieldRequests();if(S.outs>=3){endLive();return}
 if(S.owner){let o=S.owner;b.x=o.x;b.y=o.y;b.z=1.1;
 // A committed carry stays with the same target until the runner or base is reached.
 if(S.carryDest&&!advancingRunner(S.carryDest))S.carryDest=0;
@@ -1558,7 +1630,8 @@ if(dest&&S.t-S.grab>(S.relayNext?.12:.20)&&S.t-S.lastThrow>(S.relayNext?.12:.24)
  const r=advancingRunner(dest),bag=B[dest];
  if(r&&(shouldCarry(o,dest)||S.carryDest===dest)){
   S.carryDest=dest;S.relayNext=0;throwChoice=0;relayMode=false;
-  move(o,bag,fieldSpeed(o),dt);b.x=o.x;b.y=o.y;
+  const tagPoint=force(r)?bag:pt(mix(r.pos.x,bag.x,.25),mix(r.pos.y,bag.y,.25));
+  move(o,tagPoint,fieldSpeed(o),dt);b.x=o.x;b.y=o.y;
   const forced=force(r)&&!S.caught;
   if((forced&&dist(o,bag)<=baseTouch)||canTagRunner(r,o)){
    retireRunner(r,o,null,dest);S.carryDest=0;S.lastContest=dest;S.grab=S.t;S.lastThrow=S.t;msg('직접 아웃!');umpireCall('out');pruneFieldRequests();
@@ -1567,9 +1640,9 @@ if(dest&&S.t-S.grab>(S.relayNext?.12:.20)&&S.t-S.lastThrow>(S.relayNext?.12:.24)
  }else if(r){S.carryDest=0;startFieldThrow(o,dest,fs);}
 }
 // Keep an available teammate moving to a live target while the ball is held.
-if(S.owner&&!S.carryDest&&S.outs<3){const target=dest||chooseThrow();if(target&&advancingRunner(target)){const recv=coverReceiver(o,B[target],fs);move(recv,B[target],fieldSpeed(recv),dt);}}
+if(S.owner&&S.outs<3)coverBases([o.i],b,dt);
 
-}else if(S.throwing)receiveFieldThrow(dt);
+}else if(S.throwing&&!throwAdvanced){coverBases([S.throwing.recv.i],b,dt);receiveFieldThrow(dt);}
 if(S.outs>=3||(S.owner&&!S.relayNext&&S.t-S.grab>(S.caught&&S.runChoice?.length?1.1:.42)&&S.runs.every(r=>r.out||r.done||r.base>=r.target)))endLive()}
 function next(){
 if(playing&&mode==='practice'){
