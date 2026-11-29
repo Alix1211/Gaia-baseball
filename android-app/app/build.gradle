@@ -8,7 +8,7 @@ android {
         applicationId 'com.gaia.baseball'
         minSdk 24
         targetSdk 35
-        versionCode (System.getenv('GAIA_VERSION_CODE') ?: '1').toInteger()
+        versionCode = Integer.parseInt(System.getenv('GAIA_VERSION_CODE') ?: '1')
         versionName 'R49B'
     }
     // The same HTML is bundled as the offline fallback at first build.
