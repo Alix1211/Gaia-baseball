@@ -461,7 +461,7 @@ function pause(){
  const bullpen=userDef()&&S.phase==='ready'?pitcherSlots.filter(n=>!S.used[mine].includes(n)):[];
  const score=[0,1].map(side=>'<div>'+artTag(teamData(side).logo)+'<span>'+teamData(side).name+'</span><strong>'+
  S.score[side]+'</strong></div>').join('');
- panel('<span class="visually-hidden">일시정지</span>','<div class="pause-screen" style="'+tabStyle+';--pause-art:url('+dugoutArt.pause+')">'+
+ panel('<span class="visually-hidden">일시정지</span>','<div class="pause-screen" style="'+tabStyle+';--pause-art:'+cssImage(dugoutArt.pause)+'">'+
  '<div class="pause-scoreboard">'+artTag(ui.logo,'pause-logo')+'<div class="pause-score">'+score+'</div><span class="pause-inning">'+
  S.inning+'회 '+(S.half?'말':'초')+' · '+S.outs+'아웃</span></div><section class="pause-menu"><h2>일시정지</h2>'+
  '<div class="pause-buttons"><button class="pause-action pause-main" id="pauseResume">'+mini('경기 계속',0)+'</button>'+
@@ -1307,6 +1307,7 @@ const own=()=>playing&&current?.away?0:1;
 const artTag=(src,cls='')=>'<img class="'+cls+'" alt="" src="'+src+'">';
 const ico=i=>artTag(ui.icons[i],'ui-icon');
 const tile=(label,i,extra='')=>ico(i)+'<span>'+label+'</span>'+extra;
+const cssImage=path=>'url('+new URL(path,document.baseURI).href+')';
 const tabArt=['pink','indigo','blue','gold'];
 const mini=(label,index)=>'<span class="art-label">'+ico(index)+label+'</span>';
 function uiPage(page,body,nav=true){
@@ -1316,7 +1317,7 @@ function uiPage(page,body,nav=true){
  const navBar=nav?'<header class="arcade-header">'+artTag(ui.logo,'nav-logo')+'<nav aria-label="주 메뉴">'+
  categories.map(([key,label,i])=>'<button class="arcade-tab" data-go="'+key+'"'+(category===key?' aria-current="page"':'')+'>'+mini(label,i)+'</button>').join('')+
  '<button class="arcade-home" data-go="menu" aria-label="홈">'+ico(3)+'</button></nav></header>':'';
- panel('', '<div class="game-ui '+page+'" style="'+tabStyle+';--plate:url('+(page==='locker'?dugoutArt.locker:ui[page==='operations'?'office':page==='players'?'players':'stadium'])+')">'+
+ panel('', '<div class="game-ui '+page+'" style="'+tabStyle+';--plate:'+cssImage(page==='locker'?dugoutArt.locker:ui[page==='operations'?'office':page==='players'?'players':'stadium'])+'">'+
  navBar+body+'</div>',[]);
  id('panel').querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>pages[b.dataset.go]());
 }
@@ -1449,7 +1450,7 @@ const redesign={
     "assets/runtime/redesign/tabs_4.webp"
   ]
 };
-const tabStyle=tabArt.map((tone,i)=>'--tab-'+tone+':url('+redesign.tabs[i]+')').join(';');
+const tabStyle=tabArt.map((tone,i)=>'--tab-'+tone+':'+cssImage(redesign.tabs[i])).join(';');
 
 const statsBat=[['컨택트','c'],['파워','p'],['타격 기술','tech'],['선구안','eye'],['주력','run']];
 const statsField=[['반응','reaction'],['수비','fielding'],['어깨','arm'],['송구 정확도','accuracy']];
