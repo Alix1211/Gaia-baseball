@@ -80,6 +80,8 @@ main:has(.game-ui){touch-action:auto}
 #acts .bag[aria-pressed=true]{background:linear-gradient(#fff,#ff88d4 58%,#b25bf7);color:#4e1d63}
 .bag2{grid-area:1/2}.bag3{grid-area:2/1}.bag1{grid-area:2/3}.bag4{grid-area:3/2}
 #acts .relay{grid-area:2/2;border-radius:50%;padding:0;font-size:clamp(10px,1.8vh,18px)}
+#acts .sprint{grid-area:3/3;padding:0;font-size:clamp(9px,1.65vh,16px);line-height:1}
+#acts .base-action{background:linear-gradient(#25a997,#17586a);min-width:3.8em;white-space:nowrap}
 #acts .dive{grid-area:3/1;padding:0;font-size:clamp(9px,1.65vh,16px);line-height:1}
 #acts .dive img{display:block;margin:0 auto .2em}
 #pad{border:3px solid #e4dafa;border-radius:50%;background:radial-gradient(circle,#392c6788 48%,#7268a5a8 50%,#251d50ae 68%,#b2a2d9b0 70%);box-shadow:inset 0 0 0 4px #39336788,0 4px 12px #22164e8c}
@@ -531,11 +533,11 @@ function adultBody(key,bx,by,w,h,rot,rear){
   C.drawImage(img,0,sh*i,img.width,sh,-w/2*sw+dx,y0,w*sw,Math.max(.5,y1-y0)+.7);
  }
  C.restore();}
-function drawRig(role,x,y,s,t,active,rear=false,mirror=1,player=null){C.save();C.translate(x,y);C.scale(s*mirror,s);const stunt=['jump','dive','celebrate'].includes(role),poseU=stunt?clamp(t):0,poseArc=stunt?Math.sin(Math.PI*poseU):0;let bob=active?0:Math.sin(clock*2.4)*1.5;
-let p=sample(role==='pitch'?PI:SW,active?t:0);let [_,bx,by,rot,sq,hr,lx,ly,la,rx,ry,ra]=p;let runPhase=t*2*Math.PI*5;
+function drawRig(role,x,y,s,t,active,rear=false,mirror=1,player=null){C.save();C.translate(x,y);C.scale(s*mirror,s);const stunt=['jump','dive','slide','celebrate'].includes(role),poseU=stunt?clamp(t):0,poseArc=stunt?Math.sin(Math.PI*poseU):0;let bob=active?0:Math.sin(clock*2.4)*1.5;
+let p=sample(role==='pitch'||role==='throw'?PI:SW,active?t:0);let [_,bx,by,rot,sq,hr,lx,ly,la,rx,ry,ra]=p;let runPhase=t*2*Math.PI*5;
 if(role==='run'||role==='field'){let z=active?runPhase:0;let stride=Math.sin(z),air=Math.abs(Math.sin(z));bx=0;by=active?-13*air:0;rot=active?8+5*Math.sin(z):0;sq=active?1+.13*air-.13*Math.max(0,1-air*3):1;hr=active?-4+4*Math.sin(z-.4):0;lx=-24+stride*13;rx=24-stride*13;ly=-10-23*Math.max(0,stride);ry=-10-23*Math.max(0,-stride);la=18*stride;ra=-18*stride;}
 if(role==='catch'){by=11;sq=.82;lx=-29;rx=29;rot=0;hr=0}
-if(stunt){bx=0;by=0;rot=0;sq=1;hr=0;lx=-24;rx=24;ly=ry=-10;la=ra=0;if(role==='jump'){by=-48*poseArc;ly-=44*poseArc;ry-=44*poseArc;lx-=10*poseArc;rx+=10*poseArc;}else if(role==='dive'){C.translate(22*poseArc,-13*poseArc);C.rotate(rad(67*poseArc));by=4;lx=-26;rx=26;}else{by=-10*poseArc;ly-=8*poseArc;ry-=8*poseArc;rot=-7*poseArc;}}
+if(stunt){bx=0;by=0;rot=0;sq=1;hr=0;lx=-24;rx=24;ly=ry=-10;la=ra=0;if(role==='jump'){by=-48*poseArc;ly-=44*poseArc;ry-=44*poseArc;lx-=10*poseArc;rx+=10*poseArc;}else if(role==='dive'){C.translate(22*poseArc,-13*poseArc);C.rotate(rad(67*poseArc));by=4;lx=-26;rx=26;}else if(role==='slide'){C.translate(-26*poseArc,0);C.rotate(rad(-69*poseArc));by=15;lx=-20;rx=43;ly=ry=1;}else{by=-10*poseArc;ly-=8*poseArc;ry-=8*poseArc;rot=-7*poseArc;}}
 image('shadow',0,2,106+(by<0?by*.7:0),14,0);image('shoeL',lx,ly,53,29,la);image('shoeR',rx,ry,55,29,ra);
 const hw=99,hh=96;const bodyH=70*sq,bodyW=65/Math.sqrt(sq),bodyY=-48+by+bob;
 const pk0=player||(role==='pitch'||role==='field'?'pitcher_'+String(pitcher).padStart(2,'0'):'batter_'+String(batter).padStart(2,'0'));if(originalPortraitMode&&I.bodyF&&I.bodyB)adultBody(role+'|'+pk0+'|'+rear+'|'+mirror,bx,bodyY,bodyW,bodyH,rot,rear);else image('body',bx,bodyY,bodyW,bodyH,rot);const headY=bodyY-bodyH*.48-32;const pk=player||(role==='pitch'||role==='field'?'pitcher_'+String(pitcher).padStart(2,'0'):'batter_'+String(batter).padStart(2,'0'));const hk=pk+'_'+(rear?'back':'front'), hi=I[hk];
@@ -554,9 +556,9 @@ if(role==='catch'){
   hand('handL',-31,-49,0);
   image('glove',29,-52,44,43,-12);
 }
-else if(stunt){if(role==='jump'){hand('handR',-38,-62+by,-10);image('glove',40,-65-78*poseArc+by,44,45,-22);}else if(role==='dive'){hand('handR',-42,-47,0);image('glove',40,-73-65*poseArc,44,45,15);}else{hand('handR',-43-8*poseArc,-57-86*poseArc,-20);image('glove',43,-56+by,44,45,-8);}}
+else if(stunt){if(role==='jump'){hand('handR',-38,-62+by,-10);image('glove',40,-65-78*poseArc+by,44,45,-22);}else if(role==='dive'){hand('handR',-42,-47,0);image('glove',40,-73-65*poseArc,44,45,15);}else if(role==='slide'){hand('handL',-34,-43,20);hand('handR',37,-36,-30);}else{hand('handR',-43-8*poseArc,-57-86*poseArc,-20);image('glove',43,-56+by,44,45,-8);}}
 else if(role==='swing'){let gx=p[12],gy=p[13]+bob,angle=p[14],a=rad(angle);image('bat',gx,gy,30,127*p[15],angle,.5,.82);let dx=Math.sin(a)*9,dy=-Math.cos(a)*9;hand('handL',gx+dx,gy+dy,angle);hand('handR',gx-dx,gy-dy,angle);}
-else if(role==='pitch'){let hx=p[12],hy=p[13]+bob,gx=p[14],gy=p[15]+bob;hand('handR',hx,hy,rot);image('glove',gx,gy,44,45,p[16]);if(!active||t<.53)image('ball',hx-5,hy-6,15,15,0);}
+else if(role==='pitch'||role==='throw'){let hx=p[12],hy=p[13]+bob,gx=p[14],gy=p[15]+bob;hand('handR',hx,hy,rot);image('glove',gx,gy,44,45,p[16]);if(role==='pitch'&&(!active||t<.53))image('ball',hx-5,hy-6,15,15,0);}
 else{let v=active?Math.sin(runPhase):0;hand('handL',-43+v*12,-56+by+v*12,0);if(role==='field')image('glove',43-v*12,-56+by-v*12,40,41,-v*10);else hand('handR',43-v*12,-56+by-v*12,0);}
 C.restore();}
 function point(x,y,s,mirror,lx,ly){return [x+s*mirror*lx,y+s*ly];}
@@ -851,7 +853,7 @@ function userBat(){return S.half===own()&&!autoDemo}
 function userDef(){return S.half!==own()&&!autoDemo}
 function reset(){S={inning:1,half:0,score:[0,0],hits:[0,0],order:[0,0],lineups:[[0,1,2,3,4,5,6,7,8],selectedLineup.length?selectedLineup.slice():recommendedLineup()],pitcher:[9,starter],used:[[9],[starter]],loads:[[0,0,0],[0,0,0]],bases:[null,null,null,null],outs:0,balls:0,strikes:0,message:'',until:0};clock=0;ledger=[];pitchPick=0;power=false;S.lines=[[],[]];S.halfRuns=0;S.halfHits=0;S.records=matchRecords();S.errors=[0,0];S.statResponsibility=[{},{}];enterBatter()}
 function enterBatter(){
- ready();S.lastPitch='';S.pa=false;recordPAStart();phase('walkup');
+ S.pickoffUsed=false;S.baseActionCount=0;ready();S.lastPitch='';S.pa=false;recordPAStart();phase('walkup');
  if(playing&&current?.opened&&!current.firstBatter&&S.half===own()){
   current.firstBatter=true;
   if(commentaryVoice?.key==='intro'||queuedCommentary?.key==='intro')current.openingBatterPending=true;
@@ -860,7 +862,7 @@ function enterBatter(){
  if(playing&&current?.opened&&[1,2,3].every(b=>S.bases[b]!=null))announce('bases_loaded',2);
 }
 function lineTable(){let row=(v,tag)=>'<tr>'+v.map(x=>'<'+tag+'>'+x+'</'+tag+'>').join('')+'</tr>';let start=Math.max(1,S.inning-5),innings=Array.from({length:S.inning-start+1},(_,i)=>start+i);return '<table class="line">'+row(['',...innings,'R','H','E'],'th')+[0,1].map(tm=>row([teamData(tm).name,...innings.map(i=>S.lines[tm][i-1]??(i===S.inning&&tm===S.half?S.score[tm]-S.halfRuns:'–')),S.score[tm],S.hits[tm],S.errors?.[tm]||0],'td')).join('')+'</table>'}
-function ready(){S.fx=null;S.fieldPose=null;S.hrView=null;S.pitchCelebrate=null;S.comebackFX=null;phase('ready');relayMode=false;aim=[0,0];swing=null;throwChoice=0;runExtra=false;wing=0;validPitchPick();kind=pitchPick;S.runs=[];S.ball=null;S.swingAim=null;S.contactRead='';S.releaseRead='';S.manualBatAim=false}
+function ready(){S.baseAction=null;S.stealPlan=null;S.baseSprintAt=-99;S.fx=null;S.fieldPose=null;S.hrView=null;S.pitchCelebrate=null;S.comebackFX=null;phase('ready');relayMode=false;aim=[0,0];swing=null;throwChoice=0;runExtra=false;wing=0;validPitchPick();kind=pitchPick;S.runs=[];S.ball=null;S.swingAim=null;S.contactRead='';S.releaseRead='';S.manualBatAim=false}
 function panel(title,body,buttons){blocked=true;stopMatchSounds();syncMusic();jet=null;stick=[0,0];id('overlay').hidden=false;let p=id('panel');p.innerHTML='<div id="splash">GAIA BASEBALL GIRLS</div><h1>'+title+'</h1>'+body;for(const [label,fn] of buttons){let b=document.createElement('button');b.textContent=label;b.onclick=fn;p.append(b)}}
 function resume(){blocked=false;lastFrame=0;id('overlay').hidden=true;syncMusic();syncStadiumNoise();sync()}
 const pitcherSlots=[9,10,11];
@@ -1059,7 +1061,7 @@ function pitchHUD(){
 }
 function sync(){
  syncRelease();
- let k=S.phase,signature=[k,S.half,power,swingShape,S.pitcher[1-S.half],pitchPick,runExtra,throwChoice,relayMode,autoDemo,Boolean(S.owner),Boolean(S.throwing),Boolean(S.runChoice&&S.runChoice.length),Boolean(S.canHold)].join('/');
+ let k=S.phase,signature=[k,S.half,power,swingShape,S.pitcher[1-S.half],pitchPick,runExtra,throwChoice,relayMode,autoDemo,Boolean(S.owner),Boolean(S.throwing),Boolean(S.runChoice&&S.runChoice.length),Boolean(S.canHold),S.bases.join(','),S.stealPlan?.from||0,S.pickoffUsed,S.baseAction?.kind||'',S.baseAction?.dest||0,S.baseAction?.resolved||false].join('/');
  const scoreboard=[0,1].map(i=>'<div class="club '+(S.half===i?'at-bat':'')+'">'+artTag(teamData(i).logo)+'<span>'+teamData(i).name+'</span><strong>'+S.score[i]+'</strong></div>').join('');
  const board=scoreboard+'<div class="inning"><b>'+S.inning+'</b>'+ (S.half?'회 말':'회 초')+'</div>';
  if(id('score')._html!==board){id('score').innerHTML=board;id('score')._html=board}
@@ -1094,12 +1096,12 @@ function sync(){
   const element=id(key);
   if(element._html!==html){element.innerHTML=html;element._html=html}
  }
- id('toast').textContent=k==='live'&&S.t<1.15&&S.contactRead?S.contactRead:k==='live'&&clock<S.until?S.message:'';
+ id('toast').textContent=S.stealPlan&&['ready','wind','flight'].includes(k)?(userBat()?'도루 예약 · '+(S.stealPlan.from+1)+'루':'주자 도루 시도!'):k==='live'&&S.t<1.15&&S.contactRead?S.contactRead:k==='live'&&clock<S.until?S.message:'';
 
  if(signature===lastUI)return;
  lastUI=signature;
  const a=id('acts');
- const layout=userDef()&&k==='live'?'diamond':userDef()&&['ready','wind'].includes(k)||userBat()&&['ready','wind','flight'].includes(k)?'duel':'utility';
+ const layout=S.baseAction&&k==='live'?'utility':userDef()&&k==='live'?'diamond':userDef()&&['ready','wind'].includes(k)||userBat()&&['ready','wind','flight'].includes(k)?'duel':'utility';
  a.className=layout;
  a.replaceChildren();
  function add(label,f,style,icon,pressed){
@@ -1114,26 +1116,33 @@ function sync(){
  }
  if(userDef()&&(k==='ready'||k==='wind')){
   add(pitches[pitchPick]+' ▸',()=>{if(S.phase==='ready'){const a=validPitchPick();pitchPick=a[(a.indexOf(pitchPick)+1)%a.length]}},'secondary').disabled=k==='wind';
+  if(k==='ready'&&!S.pickoffUsed&&(S.baseActionCount||0)<3){const b=pickoffBase();if(b)add(b+'루 견제',()=>startPickoff(b),'base-action');}
   add(k==='ready'?'투구':'릴리스',k==='ready'?startPitch:releaseTap,'action pitch-action',0);
  }
  if(userBat()&&['ready','wind','flight'].includes(k)){
   add(power?'강타':'일반 · 보조',()=>{if(swing===null)power=!power},'secondary',null,power);
   add(swingShapes[swingShape]+' ▸',()=>{if(swing===null)swingShape=(swingShape+1)%3},'secondary').disabled=swing!==null;
+  const sb=stealBase();if((k==='ready'||k==='wind')&&(sb||S.stealPlan)&&(S.baseActionCount||0)<3){add(S.stealPlan?'도루 예약':(sb+1)+'루 도루',()=>planSteal(sb),'base-action',null,!!S.stealPlan).disabled=!!S.stealPlan;}
   add('스윙',batTap,'action swing-action',5);
  }
  if(layout==='diamond'){
   for(const i of [1,2,3,4])add(i===4?'홈':i+'루',()=>requestFieldThrow(i),'bag bag'+i,null,throwChoice===i);
   add('중계',()=>{if(!S.throwing&&!S.relayNext)relayMode=!relayMode},'relay',null,relayMode);
-  if(!S.owner&&!S.throwing)add('다이빙',dive,'dive',13);
+  if(!S.owner&&!S.throwing)add('다이빙',dive,'dive',13);if(!S.throwing)add('질주',sprintTap,'sprint');
  }
- if(k==='live'&&userBat()){
+ if(k==='live'&&S.baseAction&&!S.baseAction.resolved){if(userBat())add(S.baseAction.kind==='pickoff'?'귀루':'질주',sprintTap,'action run-action');else if(S.baseAction.kind==='steal')add(S.baseAction.dest+'루 송구',stealThrowTap,'action pitch-action');}
+ if(k==='live'&&userBat()&&!S.baseAction){
+  add('질주',sprintTap,'action run-action');
   add('멈춤',hold,'secondary').disabled=!S.canHold;
-  add('한 루 더',more,'action run-action',null,runExtra).disabled=!(S.runChoice&&S.runChoice.length);
+  add('한 루 더',more,'secondary',null,runExtra).disabled=!(S.runChoice&&S.runChoice.length);
  }
 }
 function pad(e){let r=id('pad').getBoundingClientRect(),x=(e.clientX-r.left-r.width/2)/(r.width*.47),y=(e.clientY-r.top-r.height/2)/(r.height*.47),m=Math.max(1,Math.hypot(x,y));stick=[x/m,y/m];if(S&&userBat()&&['ready','wind','flight'].includes(S.phase)&&Math.hypot(...stick)>.16)S.manualBatAim=true;id('knob').style.transform='translate('+stick[0]*42+'%,'+stick[1]*42+'%)'}
 id('pad').onpointerdown=e=>{if(blocked)return;jet=e.pointerId;e.target.setPointerCapture(jet);pad(e)};id('pad').onpointermove=e=>{if(jet===e.pointerId)pad(e)};id('pad').onpointerup=id('pad').onpointercancel=()=>{jet=null;stick=[0,0];id('knob').style.transform=''};
-function startPitch(){if(S.phase!=='ready')return;let tm=1-S.half,n=S.pitcher[tm];const backup=pitcherSlots.find(i=>!S.used[tm].includes(i));
+function startPitch(){if(S.phase!=='ready')return;
+ if(!userDef()&&!S.pickoffUsed&&(S.baseActionCount||0)<3&&pickoffBase()&&Math.random()<(S.stealPlan?.from? .10:.018)){startPickoff(S.stealPlan?.from||pickoffBase());return;}
+ if(!userBat()&&!S.stealPlan&&(S.baseActionCount||0)<3){const b=stealBase();if(b&&Math.random()<.035+.045*grade(S.bases[b])[2])planSteal(b,true);}
+ S.pickoffUsed=false;let tm=1-S.half,n=S.pitcher[tm];const backup=pitcherSlots.find(i=>!S.used[tm].includes(i));
 if(!userDef()&&backup!==undefined&&S.loads[tm][n-9]>=fatigueStart(pitcherData(tm,n-9))+6){
   n=S.pitcher[tm]=backup;
   S.used[tm].push(n);announce('pitcher_change',2);
@@ -1225,7 +1234,7 @@ function planCpuSwing(p){
 
 // R42: official plate-appearance ledger; keep ability XP independent of results.
 const STAT_MODES=['league','post','cup','friendly'];
-const STAT_FIELDS=['g','pa','ab','h','d','t','hr','r','rbi','bb','hbp','so','sf','po','a','pg','bf','ip','p','ph','phr','pbb','phbp','pk','pr','p0','p1','p2','s0','s1','s2','p3','p4','p5','s3','s4','s5','e','roe','gidp','sacTag'];
+const STAT_FIELDS=['g','pa','ab','h','d','t','hr','r','rbi','bb','hbp','so','sf','po','a','pg','bf','ip','p','ph','phr','pbb','phbp','pk','pr','p0','p1','p2','s0','s1','s2','p3','p4','p5','s3','s4','s5','e','roe','gidp','sacTag','sb','cs','pkoff'];
 function blankRecord(){return Object.fromEntries(STAT_FIELDS.map(k=>[k,0]));}
 function statsAdd(a,b){for(const k of STAT_FIELDS)a[k]=(a[k]||0)+(b[k]||0);return a;}
 function matchRecords(){return Array.from({length:2},()=>Array.from({length:12},blankRecord));}
@@ -1306,7 +1315,7 @@ function contactModel(dx,dz,delta,bat,strong,shape,zone){
  const read=time>.46?(t>0?'EARLY':'LATE'):q>.83?'PERFECT':q>.55?'GOOD':'WEAK';
  return {angle,loft,speed,q,read};
 }
-function judge(){
+function judgePitch(){
  const p=S.pitch;S.lastPitch=pitches[kind]+"　"+Math.round(16.8/p.realSecs*3.6)+" km/h";
  (S.pitchHistory??=[]).push({k:kind,x:p.x,z:p.z,secs:p.secs});if(S.pitchHistory.length>6)S.pitchHistory.shift();
  let zone=Math.abs(p.x)<=1&&Math.abs(p.z)<=1,bat=batterId(),strong=userBat()?power:grade(bat)[1]>.80;
@@ -1317,6 +1326,13 @@ function judge(){
  if(hit.foul){S.contactRead=hit.read;batSound(.23);S.strikes=Math.min(2,S.strikes+1);finishPlay('파울');return}
  if(!hit.miss){S.contactRead=hit.read+' · '+battedType(hit.loft);if(hit.q>.65)eventXP(S.half,bat,'c');if(hit.speed>=31)eventXP(S.half,bat,'p');if(Math.abs(delta)<.055)eventXP(S.half,bat,'tech',.5);startLive(hit.angle,hit.speed,hit.loft,hit.q);announce(hit.q>=.65?'hard_contact':'weak_contact',1);return}
  mittSound();if(zone||swing!==null){if(swing!==null)S.contactRead='MISS';S.strikes++;if(S.strikes>=3){S.contactRead=swing===null?'루킹 삼진':'헛스윙 삼진';S.outs++;advanceOrder();finishPlay('삼진 아웃')}else finishPlay(swing===null?'스트라이크':'헛스윙')}else{S.balls++;if(S.balls>=4)walk();else finishPlay('볼')}
+}
+function judge(){
+ const planned=S.stealPlan;S.stealPlan=null;
+ judgePitch();
+ // Foul, fair contact, walk and HBP return to normal baseball handling. A third
+ // strike may coexist with a steal only when the inning is still live.
+ if(planned&&S.phase==='result'&&S.outs<3&&S.bases[planned.from]===planned.n&&S.bases[planned.from+1]==null&&['볼','스트라이크','헛스윙','삼진 아웃'].includes(S.message.split(' · ')[0]))startSteal(planned);
 }
 function battedType(loft){return loft<=5?'땅볼':loft<23?'라이너':loft<55?'뜬공':'팝플라이'}
 
@@ -1340,7 +1356,7 @@ function defenseTime(dest){const bag=B[dest];
  const p=ballPoint();let best=99;
  for(const f of S.field){const tc=Math.max(p.t0,Math.max(0,reactionDelay(f)-S.t)+dist(f,p)/fieldSpeed(f));best=Math.min(best,tc+.24+throwTimeFrom(p,f,bag))}
  return best}
-function runnerTime(r,dest){const g=grade(r.n)[2],v=7.5+g*2.35,a=5.2+g*3.1,v0=Math.min(v,Math.max(0,r.speed)),d=Math.max(0,(dest-r.base-r.progress)*27.43),acc=(v-v0)/a,accDist=(v+v0)*acc/2;return d<=accDist?(Math.sqrt(v0*v0+2*a*d)-v0)/a:acc+(d-accDist)/v;}
+function runnerTime(r,dest){const v=runnerMax(r),a=runnerAccel(r),v0=Math.min(v,Math.max(0,r.speed)),d=Math.max(0,(dest-r.base-r.progress)*27.43),acc=(v-v0)/a,accDist=(v+v0)*acc/2;return d<=accDist?(Math.sqrt(v0*v0+2*a*d)-v0)/a:acc+(d-accDist)/v;}
 function advanceMargin(r,d){return (userBat()?.65:.50)+(d===4?.30:0)+((S.owner||S.throwing?.dest===d)?.20:0);}
 function autoRun(){
  if(!S.ball||S.t-(S.aiAt||0)<.1)return;S.aiAt=S.t;
@@ -1373,7 +1389,64 @@ function autoRun(){
 function more(){if(!S.runChoice?.length)return;runExtra=true;for(const c of S.runChoice){const limit=runnerLimit(c.r);if(c.d>limit)continue;c.r.pin=c.d;c.r.hold=false;c.r.target=Math.max(c.r.target,c.d);}S.runChoice=[]}
 function runnerLimit(r){let cap=4;for(const lead of S.runs){if(lead.from<=r.from||lead.out||lead.done)continue;const next=Math.min(4,lead.base+(lead.target>lead.base?1:0));cap=Math.min(cap,next===4?4:next-1);}return cap;}
 function hold(){if(!S.canHold)return;runExtra=false;if(S.caught){for(const r of S.runs){if(!r.out&&!r.done&&r.progress<.01){r.target=r.base;r.tagOption=0;r.hold=true;r.pin=0;}}S.runChoice=[];S.canHold=false;return;}for(let r of S.runs){r.hold=true;r.pin=0}for(let r of S.runs)r.target=Math.min(r.target,Math.min(4,r.base+(r.progress>.01||force(r)?1:0)));for(let r of S.runs){if(r.out||r.done||!force(r))continue;for(let lead of S.runs)if(!lead.out&&!lead.done&&lead.from>r.from&&force(lead)&&lead.target<=r.target)lead.target=Math.min(4,r.target+1)}}
-function dive(){if(S.t>S.diveReady){S.diveEnd=S.t+.28;S.diveReady=S.t+1.1}}
+function dive(){if(S.phase!=='live'||S.baseAction||!userDef()||S.owner||S.throwing||S.t<S.diveReady)return;const f=S.field[active],b=S.ball;S.diveEnd=S.t+.30;S.diveReady=S.t+1.0;f.diveUntil=S.diveEnd;f.recoverUntil=S.t+.78;manual=.7;S.fieldPose={i:f.i,type:'dive',at:clock,dir:b.x<f.x?-1:1};}
+function boostValue(o){return Math.max(0,Math.min(.25,(o.boost||0)-Math.max(0,clock-(o.boostAt??clock)-.20)*.38));}
+function boostTap(o){o.boost=Math.min(.25,boostValue(o)+.065);o.boostAt=clock;}
+function runnerMax(r){return (7.5+grade(r.n)[2]*2.35)*(1+boostValue(r));}
+function runnerAccel(r){return (5.2+grade(r.n)[2]*3.1)*(1+boostValue(r));}
+function slideRunner(r){if(r.slideAt!=null&&clock-r.slideAt<.55)return; r.slideAt=clock; r.slideDir=B[Math.min(4,r.base+1)].x<B[r.base].x?-1:1;}
+function sprintTap(){if(S.phase!=='live'||clock-(S.baseSprintAt??-99)<.065)return;S.baseSprintAt=clock;
+ if(userBat()){if(S.baseAction?.kind==='pickoff'&&!S.baseAction.resolved){boostTap(S.baseAction.r);return;}for(const r of S.runs){if(r.out||r.done||r.target<=r.base)continue;boostTap(r);if(r.progress>.85)slideRunner(r);}}
+ else if(userDef()&&!S.baseAction&&!S.throwing)boostTap(S.owner||S.field[active]);
+}
+// R51: pre-pitch pickoff and steal on an actual pitch. No fabricated plate appearance.
+function stealBase(){for(const b of [2,1])if(S.bases[b]!=null&&S.bases[b+1]==null)return b;return 0;}
+function pickoffBase(){return S.stealPlan?.from||stealBase()||[1,2,3].find(b=>S.bases[b]!=null)||0;}
+function planSteal(from,cpu=false){if(!from||!['ready','wind'].includes(S.phase)||S.stealPlan||(S.baseActionCount||0)>=3||S.bases[from]==null||S.bases[from+1]!=null||(!cpu&&!userBat()))return false;S.stealPlan={from,n:S.bases[from],jump:rand(.0,.25)};lastUI='';return true;}
+function baseActionScene(kind,from,n){
+ const prev=S.message,pa=S.pa;S.baseActionCount=(S.baseActionCount||0)+1;S.stealPlan=null;phase('live');S.baseSprintAt=-99;S.fx=null;S.fieldPose=null;S.hrView=null;S.owner=null;S.throwing=null;S.carryDest=0;S.relayNext=0;S.runChoice=[];S.canHold=false;S.caught=false;S.lastContest=null;S.diveEnd=-1;S.diveReady=0;S.runs=[];
+ for(const b of [1,2,3])if(S.bases[b]!=null)S.runs.push(runner(S.bases[b],b,b));
+ const r=S.runs.find(r=>r.n===n&&r.base===from),dest=kind==='steal'?from+1:from;
+ S.field=formation.map(([x,y,n],i)=>({...pt(x,y),n:i===0?S.pitcher[1-S.half]:n,i}));
+ const sender=S.field[kind==='steal'?1:0],recv=coverReceiver(sender,B[dest],S.field);active=recv.i;
+ const a=S.baseAction={kind,from,dest,r,sender,recv,prev,pa,resolved:false,score:S.score[S.half],counted:false,throwAt:null,flight:null};
+ S.ball={x:sender.x,y:sender.y,z:1.15,vx:0,vy:0,vz:0,bounced:true};zoomG=1.6;camX=800;camY=650;camStamp=clock;
+ return a;
+}
+function startSteal(plan){const a=baseActionScene('steal',plan.from,plan.n),r=a.r; r.target=a.dest;
+ // Lead plus motion during windup/flight, without changing batting timing.
+ r.progress=between((2.2+grade(r.n)[2]*1.9+plan.jump*3+4.9)/27.43,.20,.39);r.speed=runnerMax(r)*.82;r.pos=pt(mix(B[r.base].x,B[a.dest].x,r.progress),mix(B[r.base].y,B[a.dest].y,r.progress));
+ a.throwAt=.22+rand(.04,.22)+(1-traits(a.sender).fielding)*.45+(userDef()?.23:0);msg(a.dest+'루 도루 시도');
+}
+function startPickoff(from){if(S.phase!=='ready'||S.pickoffUsed||(S.baseActionCount||0)>=3||S.bases[from]==null)return false;
+ const n=S.bases[from],a=baseActionScene('pickoff',from,n);S.pickoffUsed=true;a.r.target=from;
+ const next=Math.min(4,from+1),lead=rand(1.2,3.4)+(grade(n)[2]-.65)*.8;a.lead=lead;a.dir=next;a.r.pos=pt(mix(B[from].x,B[next].x,lead/27.43),mix(B[from].y,B[next].y,lead/27.43));a.returnDelay=rand(.04,.22)+(1-grade(n)[2])*.12;a.throwAt=.13;msg(from+'루 견제');return true;
+}
+function stealThrowTap(){const a=S.baseAction;if(!a||a.kind!=='steal'||a.resolved||a.flight||!userDef())return;a.throwAt=Math.min(a.throwAt,S.t+.045);}
+function finishBaseAction(a,out){if(a.resolved)return;a.resolved=true;a.out=out;const r=a.r,side=S.half;
+ if(out){r.out=true;S.outs++;S.bases[a.from]=null;S.lastContest=a.dest;
+  if(statsActive()){if(a.kind==='steal')statLine(side,r.n).cs++;else statLine(1-side,a.sender.n).pkoff++;recordFieldOut(a.recv,a.sender);const p=statLine(1-side,S.pitcher[1-side]);p.ip++;p.pg=1;p.g=1;delete S.statResponsibility[side][r.n];if(S.statPA&&!S.statPA.done)S.statPA.outs=S.outs;}
+  gameFX('out',true);umpireCall('out');
+ }else{if(a.kind==='steal'){S.bases[a.from]=null;S.bases[a.dest]=r.n;r.base=a.dest;r.target=a.dest;if(statsActive())statLine(side,r.n).sb++;eventXP(side,r.n,'run');}r.pos={...B[a.dest]};r.speed=0;gameFX('safe',true);umpireCall('safe');}
+ a.endAt=S.t+.85;msg(a.kind==='steal'?(out?'도루 실패 · 아웃':'도루 성공 · '+a.dest+'루'):(out?'견제 아웃':'견제 세이프'));ledger.push(summary()+' · '+S.message);lastUI='';
+}
+function baseActionStep(dt){const a=S.baseAction,r=a.r,b=S.ball,bag=B[a.dest];
+ if(a.resolved){if(S.t>=a.endAt){const kind=a.kind,pa=a.pa;S.baseAction=null;S.ball=null;S.runs=[];S.pitch=null;S.pa=pa;if(S.outs>=3||pa){phase('result');S.t=2;next();}else ready();}return;}
+ move(a.recv,bag,fieldSpeed(a.recv),dt);
+ if(a.kind==='steal'){r.speed=Math.min(runnerMax(r),r.speed+runnerAccel(r)*dt);r.progress=Math.min(1,r.progress+r.speed*dt/27.43);r.pos=pt(mix(B[a.from].x,bag.x,r.progress),mix(B[a.from].y,bag.y,r.progress));if(r.progress>.86&&r.slideAt==null)slideRunner(r);}
+ else {if(S.t>a.returnDelay){r.speed=Math.min(runnerMax(r),r.speed+13*(1+boostValue(r))*dt);a.lead=Math.max(0,a.lead-r.speed*dt);}r.pos=pt(mix(bag.x,B[a.dir].x,a.lead/27.43),mix(bag.y,B[a.dir].y,a.lead/27.43));if(a.lead<1.8&&a.lead>0&&r.slideAt==null){slideRunner(r);r.slideDir*=-1;}}
+ if(!a.flight&&S.t>=a.throwAt){a.flight={from:{...a.sender},t:0,...throwFlight(a.sender,bag)};}
+ if(a.flight){const f=a.flight;f.t+=dt;const u=clamp(f.t/f.len);b.x=mix(f.from.x,f.to.x,u);b.y=mix(f.from.y,f.to.y,u);b.z=1.15+Math.sin(Math.PI*u)*1.5;
+  if(u>=1){move(a.recv,f.to,fieldSpeed(a.recv),dt);if(dist(a.recv,f.to)<=gloveReach(a.recv)){b.x=a.recv.x;b.y=a.recv.y;b.z=1.1;a.secured=true;}}
+  if(a.secured){move(a.recv,bag,fieldSpeed(a.recv),dt);b.x=a.recv.x;b.y=a.recv.y;}
+ }
+ const arrived=a.kind==='steal'?r.progress>=1:a.lead<=0;
+ // A steal/pickoff is always a tag play, never a force out. A safe touch wins.
+ if(arrived){finishBaseAction(a,false);return;}
+ if(a.secured&&dist(a.recv,r.pos)<.74){finishBaseAction(a,true);return;}
+ if(S.t>7){finishBaseAction(a,false);}
+}
+
 function move(f,p,s,dt){let d=dist(f,p);if(d<.001)return;let k=Math.min(1,s*dt/d);f.x+=(p.x-f.x)*k;f.y+=(p.y-f.y)*k;if(k>0)f.movedAt=clock}
 function ground(b,dt){
  const drag=b.bounced?.38:.095,decay=Math.exp(-drag*dt),travel=(1-decay)/drag;
@@ -1397,7 +1470,7 @@ const positionTraits = [
 ];
 const traits = f => defenseOf(1-S.half,f.i,f.n);
 const reactionDelay = f => 0.43 - traits(f).reaction*0.3;
-const fieldSpeed = f => 5.5 + traits(f).speed*2.15;
+const fieldSpeed = f => (5.5 + traits(f).speed*2.15)*(1+boostValue(f))*(f.diveUntil>S.t?1.42:f.recoverUntil>S.t?.52:1);
 const gloveReach = f => 0.96 + traits(f).fielding*0.51;
 function canField(f,b,diving){
   const skill=traits(f).fielding;
@@ -1431,13 +1504,14 @@ function runStep(dt){for(let r of [...S.runs].reverse()){
  if(r.progress<=1e-6&&!force(r)&&!(r.pin>=next)&&defenseTime(next)-runnerTime(r,next)<advanceMargin(r,next)){
   r.target=r.base;r.speed=0;r.tagOption=0;continue;
  }
- const g=grade(r.n)[2];r.speed=Math.min(7.5+g*2.35,r.speed+(5.2+g*3.1)*dt);r.progress+=r.speed*dt/27.43;
+ r.speed=Math.min(runnerMax(r),r.speed+runnerAccel(r)*dt);r.progress+=r.speed*dt/27.43;
+ if(r.progress>.87&&r.slideAt==null&&(!userBat()||boostValue(r)>.08)&&defenseTime(next)-runnerTime(r,next)<.38)slideRunner(r);
  r.pos=pt(mix(B[r.base].x,B[next].x,clamp(r.progress)),mix(B[r.base].y,B[next].y,clamp(r.progress)));
  if(r.progress>=1){r.arrivedAt=S.t;r.base=next;r.progress=0;r.pos={...B[next]};
   if(r.from===0&&!S.caught&&!S.batterFC&&!(S.errorCandidates||[]).some(e=>e.runner===r&&e.dest<=next))r.hitBase=next;
   if(next>r.from+1)eventXP(S.half,r.n,'run');
   if(next===4){r.done=true;S.score[S.half]++;}
-  if(r.done||r.target<=r.base)r.speed=0;
+  if(r.done||r.target<=r.base)r.speed=0;else r.slideAt=null;
  }
 }}
 function retireRunner(r,receiver,thrower=null,dest=0){
@@ -1597,23 +1671,23 @@ function throwBeforeRunner(dt){
  const t=S.throwing;if(!t||t.via||t.secured||t.t+dt<t.len)return false;
  const r=advancingRunner(t.dest);if(!r||!force(r))return false;
  const bag=B[t.dest],f=t.recv;if(dist(f,bag)>baseTouch||dist(f,t.to)>gloveReach(f))return false;
- const v=Math.min(7.5+grade(r.n)[2]*2.35,r.speed+(5.2+grade(r.n)[2]*3.1)*dt);
+ const v=Math.min(runnerMax(r),r.speed+runnerAccel(r)*dt);
  const arrival=(1-r.progress)*27.43/Math.max(.001,v);
  return Math.max(0,t.len-t.t)<arrival-1e-7;
 }
-function live(dt){let b=S.ball,fs=S.field;
+function live(dt){if(S.baseAction){baseActionStep(dt);return;}let b=S.ball,fs=S.field;
 if(!S.owner&&!S.throwing){ground(b,dt);if(Math.hypot(b.x,b.y)>fenceRadius){if(!b.bounced&&b.z>fenceHeight){if(playing&&S.half===own())current.homer=true;let runs=S.runs.length;S.score[S.half]=S.scoreBefore+runs;S.hits[S.half]++;advanceOrder();S.hrView={x:b.x,y:b.y,z:b.z,vx:b.vx,vy:b.vy,vz:b.vz};playMatchSound('homeRun',.68);playMatchSound('rally',.22);finishPlay('홈런 · '+runs+'득점');announcePlay('홈런',S.scoreBefore);return}b.vx*=-.32;b.vy*=-.32;b.vz=Math.min(b.vz,0);b.bounced=true;let k=(fenceRadius-.2)/Math.hypot(b.x,b.y);b.x*=k;b.y*=k}
-let landing=ballPoint(),look=!b.bounced&&b.z>2?pt(landing.x,landing.y):pt(b.x+b.vx*.32,b.y+b.vy*.32);const lr=Math.hypot(look.x,look.y);if(lr>fenceRadius-1){look.x*= (fenceRadius-1)/lr;look.y*= (fenceRadius-1)/lr;}let best=fs.reduce((a,f)=>dist(f,look)<dist(a,look)?f:a,fs[active]);if(manual<=0&&dist(best,look)+.6<dist(fs[active],look))active=best.i;
+let landing=ballPoint(),look=!b.bounced&&b.z>2?pt(landing.x,landing.y):pt(b.x+b.vx*.32,b.y+b.vy*.32);const lr=Math.hypot(look.x,look.y);if(lr>fenceRadius-1){look.x*= (fenceRadius-1)/lr;look.y*= (fenceRadius-1)/lr;}let best=fs.reduce((a,f)=>dist(f,look)<dist(a,look)?f:a,fs[active]);if(manual<=0&&S.t>=S.diveEnd&&dist(best,look)+.6<dist(fs[active],look))active=best.i;
 const f=fs[active], reacting=S.t>=reactionDelay(f)+.22;
 if(userDef()&&Math.hypot(...stick)>.18){
   manual=.25;
   if(reacting)move(f,pt(f.x+stick[0]*4,f.y-stick[1]*4),fieldSpeed(f),dt);
 }else{
   manual-=dt;
-  if(reacting&&S.t>S.diveReady-.74)move(f,look,fieldSpeed(f),dt);
+  if(reacting)move(f,look,fieldSpeed(f),dt);
 }
 coverBases([active],b,dt);
-if(reacting&&S.t>=(S.muffUntil||0)&&canField(f,b,S.diveEnd>S.t)&&!groundMuff(f,b)){fieldCatchFX(f,b,S.diveEnd>S.t);playMatchSound('fieldMitt',.67);S.owner=f;S.grab=S.t;if(!b.bounced){eventXP(1-S.half,f.n,'fielding');if(dist(f,pt(formation[f.i][0],formation[f.i][1]))>=3)eventXP(1-S.half,f.n,'reaction');S.caught=true;S.flyCatcher=f;S.captionCaughtBy=f.i;S.firstOut=true;S.outs++;if(S.outs===3)S.score[S.half]=S.scoreBefore;recordFieldOut(f);S.runs[0].out=true;gameFX('out');umpireCall('out');for(let r of S.runs.slice(1)){r.target=r.base;r.speed=0;r.pin=0;r.hold=false;}tagUpPlan();msg('플라이 포구')}else msg('포구 · 송구할 루 선택')}}
+if(reacting&&S.t>=(S.muffUntil||0)&&canField(f,b,S.diveEnd>S.t)&&!groundMuff(f,b)){fieldCatchFX(f,b,S.diveEnd>S.t);f.recoverUntil=0;f.diveUntil=0;playMatchSound('fieldMitt',.67);S.owner=f;S.grab=S.t;if(!b.bounced){eventXP(1-S.half,f.n,'fielding');if(dist(f,pt(formation[f.i][0],formation[f.i][1]))>=3)eventXP(1-S.half,f.n,'reaction');S.caught=true;S.flyCatcher=f;S.captionCaughtBy=f.i;S.firstOut=true;S.outs++;if(S.outs===3)S.score[S.half]=S.scoreBefore;recordFieldOut(f);S.runs[0].out=true;gameFX('out');umpireCall('out');for(let r of S.runs.slice(1)){r.target=r.base;r.speed=0;r.pin=0;r.hold=false;}tagUpPlan();msg('플라이 포구')}else msg('포구 · 송구할 루 선택')}}
 autoRun();
  // Resolve an existing force before advancing the runners. For a near-simultaneous
  // throw, compare arrival time only if the receiver is already covering the bag.
@@ -1675,6 +1749,7 @@ if(k==='walkup'&&S.t>=1.7)ready();else if(k==='change'&&S.t>=2.6)next();else if(
 function proj(p){let d=1+.054*p.y/2;return [800+32.3*p.x/d,(812+1.36*p.y)/d]}
 function sceneBG(bg,z,x,y){C.save();C.translate(between(800-x*z,1600*(1-z),0),between(450-y*z,900*(1-z),0));C.scale(z,z);C.drawImage(I[bg],0,0,1600,900)}
 function fieldCamera(b,draw){
+ if(S.baseAction){const a=S.baseAction,bag=proj(B[a.dest]),r=proj(a.r.pos),z=between(Math.min(1.9,1120/(Math.abs(draw[0]-bag[0])+150),620/(Math.abs(draw[1]-bag[1])+160)),1,1.9);zoomG=mix(zoomG,z,.14);camX=mix(camX,(bag[0]+r[0]+draw[0])/3,.14);camY=mix(camY,(bag[1]+r[1]+draw[1])/3-25,.14);return;}
  let z=1.4, focus=[draw[0],draw[1]-ballHeight(b)], points=[focus];
  const runner=S.runs.filter(r=>!r.out&&!r.done&&r.target>r.base).sort((a,b)=>b.progress-a.progress)[0];
  const actor=p=>{let q=proj(p);return [q[0],q[1]-34]};
@@ -1698,7 +1773,7 @@ function fieldBallDepth(b){return 1/(1+.021*Math.max(0,b.y));}
 function pitchBallSize(reverse,u){const near=32,far=7;return 1/mix(1/(reverse?near:far),1/(reverse?far:near),clamp(u));}
 function ballHeight(b){return Math.min(390,Math.max(0,b.z)*11.5);}
 function diamond(){let b=S.ball,f=S.field;if(S.phase==='result'&&S.hrView){const h=S.hrView,t=Math.min(1.1,S.t);b={...b,x:h.x+h.vx*t*.60,y:h.y+h.vy*t*.60,z:Math.max(0,h.z+h.vz*t-4.905*t*t),vx:h.vx,vy:h.vy,vz:h.vz-9.81*t};}let draw=proj(b);fieldCamera(b,draw);sceneBG('field',zoomG,camX,camY);let objects=f.map(o=>({p:o,n:o.n,def:true})).concat(S.runs.filter(r=>!r.out&&!r.done).map(r=>({p:r.pos,n:r.n,def:false,r})));objects.sort((a,b)=>b.p.y-a.p.y);
-for(let o of objects){let [x,y]=proj(o.p),size=between(.63-o.p.y*.005,.25,.67),moving=S.phase==='live'&&(o.def?(o.p.movedAt!=null&&clock-o.p.movedAt<.10):o.r.target>o.r.base);let dy=o.def&&o.p.i===active&&S.diveEnd>S.t?10:0;const pose=o.def&&S.fieldPose?.i===o.p.i?S.fieldPose:null,age=pose?clock-pose.at:9,duration=pose?.type==='dive'?.65:.56;const stunt=pose&&age<duration;rig(o.def?1-S.half:S.half,stunt?pose.type:o.def?'field':'run',x,y+dy,size,stunt?age/duration:clock*.31+(o.n%3)*.14,stunt||moving,!o.def,stunt?pose.dir:1,art(o.n));if(o.def&&o.p.i===active){C.strokeStyle='#ffda75';C.lineWidth=3;C.beginPath();C.ellipse(x,y,23,6,0,0,7);C.stroke()}}
+for(let o of objects){let [x,y]=proj(o.p),size=between(.63-o.p.y*.005,.25,.67),moving=S.phase==='live'&&(o.def?(o.p.movedAt!=null&&clock-o.p.movedAt<.10):(o.r.target>o.r.base||S.baseAction?.r===o.r&&!S.baseAction.resolved));let dy=o.def&&o.p.i===active&&S.diveEnd>S.t?10:0;const pose=o.def&&S.fieldPose?.i===o.p.i?S.fieldPose:!o.def&&o.r.slideAt!=null?{type:'slide',at:o.r.slideAt,dir:o.r.slideDir}:null,age=pose?clock-pose.at:9,duration=pose?.type==='dive'?.65:pose?.type==='slide'?.55:.56;const stunt=pose&&age<duration;const toss=o.def&&S.baseAction?.sender===o.p&&!S.baseAction.resolved&&S.t<S.baseAction.throwAt+.3;if(stunt&&pose.type==='slide'){C.save();C.globalAlpha=.38*(1-age/duration);C.fillStyle='#cfb48d';for(let j=0;j<5;j++){C.beginPath();C.ellipse(x-pose.dir*(8+j*7),y-j%2*3,5+j*2,3+j*.6,0,0,7);C.fill()}C.restore()}rig(o.def?1-S.half:S.half,stunt?pose.type:toss?'throw':o.def?'field':'run',x,y+dy,size,stunt?age/duration:toss?clamp((S.t-S.baseAction.throwAt+.23)/.48):clock*.31+(o.n%3)*.14,stunt||toss||moving,!o.def,stunt?pose.dir:1,art(o.n));if(o.def&&o.p.i===active){C.strokeStyle='#ffda75';C.lineWidth=3;C.beginPath();C.ellipse(x,y,23,6,0,0,7);C.stroke()}}
 let [x,y]=draw,h=ballHeight(b),depth=fieldBallDepth(b),ballSize=between(21*depth,6,21);if(!S.owner&&!S.throwing?.secured&&b.z>.8){C.beginPath();C.moveTo(x,y-h);C.lineTo(x-b.vx*.22,y-h+b.vy*.09+b.vz*.22);C.strokeStyle='#fff5c49c';C.lineWidth=between(5*depth,1.6,5);C.stroke()}C.fillStyle='rgba(22,37,15,'+between(.55-b.z*.009,.20,.55)+')';C.beginPath();C.ellipse(x,y,(10+Math.min(7,b.z*.15))*depth,(4+Math.min(3,b.z*.07))*depth,0,0,7);C.fill();ball(x,y-h,ballSize,clock*500);C.restore()}
 function drawPitch(){let tm=S.half,n=S.phase==='result'&&S.pa?S.finishedBatter:batterId(),pn=S.pitcher[1-tm],reverse=tm!==own(),k=S.phase,p=S.pitch,batSide=n%3===0?-1:1;
 let wind=k==='wind'?S.t/.95*.53:k==='flight'?Math.min(1,.53+S.t*.85):0;
