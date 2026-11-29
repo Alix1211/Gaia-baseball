@@ -269,6 +269,7 @@ main{--gaia-frame:url("data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAhgAAABYCAY
 .league-stage{padding:1.4vh 1.5vw 2vh;background:linear-gradient(105deg,#18143fc9,#221545c7);min-height:90dvh}
 .league-body{display:grid;grid-template-columns:minmax(0,1.95fr) minmax(0,1fr);gap:1.1vw}
 .league-draw{min-width:0}.league-toolbar{display:flex;align-items:center;justify-content:space-between;margin-bottom:.38em;gap:.45em;color:#ffecce;font-size:.85em}
+.league-game-number{font-weight:800;font-size:1.16em;white-space:nowrap;color:#ffe3a4;text-shadow:0 1px 4px #19112d}
 .round-controls{display:flex;align-items:center;gap:.52em}
 .round-controls button{border:1px solid #b28ed4;background:#211c4e;min-width:2.15em;min-height:2em;padding:.03em .32em;font-size:1.23em}
 .round-controls button:disabled{opacity:.4;cursor:default}
@@ -1590,7 +1591,7 @@ if(S.outs>=3&&S.phase!=='change'){
 function over(){const ours=S.score[own()],theirs=S.score[1-own()];S.lines[S.half][S.inning-1]=S.score[S.half]-S.halfRuns;phase('end');
  const info=settle(),title=S.score[0]===S.score[1]?'무승부':teamData(Number(S.score[1]>S.score[0])).name+' 승리';
  playing=false;
- panel(title,'<img class="r49-game-end" alt="게임셋" src="'+SRC.fx_end+'"><p>'+summaryForResult()+'</p>'+(info?'<p>'+info+'</p>':'')+matchBoxScore(),[['계속',pages[mode==='friendly'?'friendly':mode==='cup'?'cup':'league']]]);
+ panel(title,'<img class="r49-game-end" alt="게임셋" src="'+SRC.fx_end+'">'+(current.seriesLabel?'<p>'+current.seriesLabel+' 종료</p>':'')+'<p>'+summaryForResult()+'</p>'+(info?'<p>'+info+'</p>':'')+matchBoxScore(),[['계속',pages[mode==='friendly'?'friendly':mode==='cup'?'cup':'league']]]);
  umpireCall('game_set',true);
  announce(ours===theirs?'draw':ours<theirs?'loss':current.walkoff?'walkoff':'win',4,true);
 }
@@ -2416,7 +2417,7 @@ function leaguePage(){
  const playable=Boolean(official&&(postseason||(viewedRound===nextRound&&pair.includes(0))));
  const title=postseason?career.series.round:career.phase==='done'?'시즌 결산':'리그전';
  const matchIndex=career.index%3;
- const matchLabel=postseason?career.series.w+'승 '+career.series.l+'패':viewedRound<nextRound?'시리즈 종료':viewedRound>nextRound?'시리즈 예정':'시리즈 '+(matchIndex+1)+' / 3';
+ const matchLabel=postseason?(career.series.w+career.series.l+1)+'차전 · '+career.series.w+'승 '+career.series.l+'패':viewedRound<nextRound?'3연전 종료':viewedRound>nextRound?'3연전 예정':(matchIndex+1)+'차전 / 3차전';
  const standings=orderTeams().map((r,j)=>'<div class="standing-card'+(r.i===0?' my-club':'')+'" style="--club:'+teamTone[r.i]+'"><b>'+
  (j+1)+'</b>'+artTag(representative(r.i),'standing-face')+artTag(league[r.i].logo,'standing-logo')+
  '<span><strong>'+league[r.i].name+'</strong><small>'+r.w+'승 '+r.l+'패 '+r.t+'무</small></span>'+
@@ -2425,12 +2426,12 @@ function leaguePage(){
  '>‹</button><strong>'+String(viewedRound+1).padStart(2,'0')+' / '+rounds.length+' 라운드</strong><button data-round="1" aria-label="다음 라운드"'+
  (viewedRound===rounds.length-1?' disabled':'')+'>›</button></div>';
  const fixtures=postseason?'':'<div class="fixture-grid">'+round.map((p,i)=>matchStrip(p,i===viewedPair,i,p.includes(0)?'가이아 레드 경기':(i+1)+'경기')).join('')+'</div>';
- const controls=playable?'<button class="arcade-tab primary-tab" id="fullGame">'+mini('경기 시작',0)+'</button>'+
+ const controls=playable?'<button class="arcade-tab primary-tab" id="fullGame">'+mini((postseason?career.series.w+career.series.l+1:matchIndex+1)+'차전 시작',0)+'</button>'+
  '<button class="arcade-tab" id="lateGame">후반 조작</button><button class="arcade-tab" id="autoGame">자동 경기</button>':
  career.phase==='done'?'<button class="arcade-tab primary-tab" id="newSeason">다음 시즌</button>':
  '<button class="arcade-tab" id="currentRound">가이아 다음 경기</button>';
  uiPage('league','<div class="league-stage"><div class="screen-heading"><h1>'+ico(4)+title+'</h1><span>시즌 '+career.season+' · '+career.index+' / 54 경기</span></div>'+
- '<div class="league-body"><section class="league-draw"><div class="league-toolbar">'+selectors+'<span>'+matchLabel+'</span></div>'+
+ '<div class="league-body"><section class="league-draw"><div class="league-toolbar">'+selectors+'<span class="league-game-number">'+matchLabel+'</span></div>'+
  '<div class="duel-card">'+clubCard(pair[0],'홈')+'<strong class="versus" aria-label="대">VS</strong>'+clubCard(pair[1],'원정')+'</div>'+
  '<div class="game-start-row">'+controls+'</div>'+fixtures+'</section><aside class="glass league-standings"><h2>'+ico(11)+'리그 순위</h2>'+standings+'</aside></div></div>');
  id('panel').querySelectorAll('[data-round]').forEach(b=>b.onclick=()=>{
@@ -2527,7 +2528,7 @@ function beginUI(type,against,count,choice='full',away=false){
  mode=type;opponent=against;innings=count;control=choice;playing=true;resetSubtitles();
  const boost=[0,120,60,0,100,30,-90,10,-60,-30];
  const crowd=away?0:between(850+boost[against]+career.last.reduce((a,b)=>a+b,0)*30,650,1150);
- current={opponent:against,away,crowd,done:false,events:{}};
+ current={opponent:against,away,crowd,done:false,events:{},seriesLabel:type==='league'?'정규리그 '+(Math.floor(career.index/3)+1)+'라운드 '+(career.index%3+1)+'차전':type==='post'?career.series.round+' '+(career.series.w+career.series.l+1)+'차전':''};
  autoDemo=choice!=='full';reset();
  if(away){S.lineups.reverse();S.pitcher.reverse();S.used.reverse();recordPAStart()}
  if(type==='practice'){if(drill==='bat'){S.half=own();enterBatter()}if(drill==='field')startLive(8,25,8)}
