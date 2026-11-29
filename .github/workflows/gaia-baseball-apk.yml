@@ -1,0 +1,56 @@
+name: GAIA Baseball APK
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'android-app/**'
+      - '.github/workflows/gaia-baseball-apk.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.9'
+      - name: Install Android SDK
+        run: sdkmanager 'platforms;android-35' 'build-tools;35.0.0'
+      - name: Prepare signing key
+        env:
+          KEY_BASE64: ${{ secrets.GAIA_APK_SIGNING }}
+        run: |
+          if [ -n "$KEY_BASE64" ]; then
+            umask 077
+            printf '%s' "$KEY_BASE64" | base64 --decode > "$RUNNER_TEMP/gaia-signing.p12"
+            echo "GAIA_KEYSTORE_PATH=$RUNNER_TEMP/gaia-signing.p12" >> "$GITHUB_ENV"
+          else
+            echo '::warning::GAIA_APK_SIGNING is missing. This build uses a temporary debug signing key; updating it later may require uninstalling the app and losing local saves.'
+          fi
+      - name: Assemble APK
+        working-directory: android-app
+        env:
+          GAIA_VERSION_CODE: ${{ github.run_number }}
+        run: gradle --no-daemon :app:assembleRelease
+      - name: Verify APK and prepare download
+        run: |
+          mkdir -p dist
+          cp android-app/app/build/outputs/apk/release/app-release.apk dist/GAIA_BASEBALL_R49B.apk
+          "$ANDROID_HOME/build-tools/35.0.0/apksigner" verify --verbose --print-certs dist/GAIA_BASEBALL_R49B.apk
+          sha256sum dist/GAIA_BASEBALL_R49B.apk > dist/SHA256SUMS.txt
+      - uses: actions/upload-artifact@v4
+        with:
+          name: GAIA_BASEBALL_R49B_APK
+          path: dist/
+          if-no-files-found: error
+          retention-days: 30
+      - name: Remove temporary signing key
+        if: always()
+        run: rm -f "$RUNNER_TEMP/gaia-signing.p12"

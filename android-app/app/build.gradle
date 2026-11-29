@@ -1,0 +1,37 @@
+plugins { id 'com.android.application' }
+
+def stableKey = System.getenv('GAIA_KEYSTORE_PATH')
+android {
+    namespace 'com.gaia.baseball'
+    compileSdk 35
+    defaultConfig {
+        applicationId 'com.gaia.baseball'
+        minSdk 24
+        targetSdk 35
+        versionCode (System.getenv('GAIA_VERSION_CODE') ?: '1').toInteger()
+        versionName 'R49B'
+    }
+    // The same HTML is bundled as the offline fallback at first build.
+    sourceSets { main { assets.srcDirs = ['../../game-update'] } }
+    signingConfigs {
+        if (stableKey) {
+            stable {
+                storeFile file(stableKey)
+                storeType 'PKCS12'
+                storePassword 'gaia-build-key-local-v1'
+                keyAlias 'gaia'
+                keyPassword 'gaia-build-key-local-v1'
+            }
+        }
+    }
+    buildTypes {
+        release {
+            minifyEnabled false
+            signingConfig stableKey ? signingConfigs.stable : signingConfigs.debug
+        }
+    }
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+}
