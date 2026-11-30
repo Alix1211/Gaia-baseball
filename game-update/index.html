@@ -1,4 +1,4 @@
-<!doctype html><html lang="ko"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover"><title>GAIA 야구 · R55 진동 및 굿즈샵</title><style>
+<!doctype html><html lang="ko"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover"><title>GAIA 야구 · R58 시즌 연출</title><style>
 *{box-sizing:border-box}body{margin:0;background:#0b1620;color:#fff;font:600 clamp(12px,1.8vw,19px) system-ui,sans-serif}main{height:100dvh;position:relative;overflow:hidden;touch-action:none}canvas{width:100%;height:100%;object-fit:contain}button{font:inherit;color:inherit;background:#172d3bec;border:1px solid #718790;border-radius:9px;padding:.55em .85em;min-height:40px;cursor:pointer}button:active{background:#a12946}#score,#info,#pad,#acts,#pause,#toast{position:absolute}#score{left:2%;top:2%;background:#10222dea;padding:8px 14px;border-left:4px solid #eac47a;border-radius:4px}#info{left:2%;top:calc(2% + 2.7em);background:#10222dd9;padding:4px 9px;font-size:.82em}#pause{right:2%;top:2%}#pad{bottom:max(3%,env(safe-area-inset-bottom));left:3%;width:clamp(76px,17vh,125px);aspect-ratio:1;border:2px solid #ffffff8c;background:#13283f88;border-radius:50%;display:grid;place-items:center;touch-action:none}#knob{width:43%;height:43%;border-radius:50%;background:#e0edf6bb;pointer-events:none}#acts{right:2%;bottom:4%;max-width:52%;display:flex;flex-wrap:wrap;gap:5px;justify-content:flex-end}#acts button:first-child{background:#9a314c}#toast{top:17%;width:100%;text-align:center;pointer-events:none;text-shadow:0 2px 5px #000;font-weight:850;color:#ffedbd}#overlay{position:absolute;inset:0;background:#081723b8;display:grid;place-items:center}#overlay[hidden]{display:none}article{max-height:92dvh;overflow:auto;width:min(620px,90vw);background:#132430f5;border-top:4px solid #eac47a;padding:clamp(16px,3vw,32px);border-radius:12px}h1{margin:0 0 .25em;font-size:1.8em}p{line-height:1.55;margin:.6em 0}small{color:#c2d6e1}#roster{display:grid;grid-template-columns:repeat(3,1fr);gap:.3em;margin:1em 0;font-size:.83em}#overlay button{margin:3px}#splash{color:#efc783;letter-spacing:.1em;font-size:.75em}
 #info{border-radius:3px;line-height:1.55}#info b{letter-spacing:2px;color:#f2c36d}#pitchRead{position:absolute;right:2%;top:calc(2% + 48px);text-align:right;color:#fff;background:#10222deb;border-right:3px solid #d6b273;padding:.35em .65em;font-variant-numeric:tabular-nums}#pitchRead:empty,#callout:empty{display:none}#callout{position:absolute;left:50%;bottom:15%;transform:translateX(-50%);background:linear-gradient(100deg,#152a37fa,#193441ef);border-left:4px solid #edbe75;padding:.6em 1.25em;box-shadow:0 4px 18px #0005;text-align:center;pointer-events:none;min-width:23%;white-space:nowrap}#callout strong{display:block;font-size:1.38em}#callout small{display:block;margin:.22em 0}.line{border-collapse:collapse;margin:.6em auto}.line td,.line th{padding:.16em .48em;text-align:center}.line th{color:#e5bd78}#toast{top:25%}#panel:has(.locker){width:min(880px,96vw);max-width:96vw;max-height:94dvh;overflow:auto;text-align:left;padding:clamp(10px,2vw,24px);box-sizing:border-box;background:#11232f;color:#f6f3e9}
 #panel:has(.locker) h1{margin:.15em 0 .35em}
@@ -396,6 +396,16 @@ main{--gaia-frame:url("data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAhgAAABYCAY
 /* R42 record details */
 .hud-record{display:block;font-size:.73em!important;line-height:1.35;letter-spacing:0!important;white-space:nowrap;font-variant-numeric:tabular-nums}.record-section{margin-top:.8em;padding-top:.45em;border-top:1px solid #a38bea}.record-section h3{font-size:.93em;color:#ffe39f;margin:.4em 0}.record-select{display:flex;gap:4px;flex-wrap:wrap;margin:.4em 0}.record-select select{font-size:.72em!important;min-height:30px!important;max-width:100%;padding:.2em}.record-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:3px}.record-grid div{padding:.35em .2em;background:#251f49;border:1px solid #63588f;text-align:center;border-radius:4px;min-width:0}.record-grid small{display:block;font-size:.66em;white-space:normal;color:#d8c8f0}.record-grid b{font-size:1.02em;color:#ffdf9c;font-variant-numeric:tabular-nums}.match-records{max-height:53dvh;overflow:auto;text-align:left}.match-records h3{margin:.45em 0;color:#ffe39f}.record-table{width:100%;font-size:clamp(10px,1.6vw,16px);white-space:nowrap}.record-table td:first-child,.record-table th:first-child{text-align:left}.record-table th,.record-table td{padding:.18em .28em}.record-table tbody tr:nth-child(even){background:#24334f}
 .r49-game-end{display:block;width:min(200px,30vw);height:auto;margin:0 auto .2em;animation:r49End .65s cubic-bezier(.18,.8,.25,1.25) both}@keyframes r49End{from{transform:scale(.5);opacity:0}to{transform:scale(1);opacity:1}}#gameRoot.r49-graphic #callout,#gameRoot.r49-graphic #toast{visibility:hidden}
+/* R58: cinematic broadcast boards, landscape-first; existing menu and game untouched. */
+#panel:has(.r58-board){width:min(98vw,1440px);max-width:none;height:min(96dvh,900px);max-height:none;padding:0;border:1px solid #d3b3ee;border-radius:12px;border-image:none;overflow:hidden;background:#13182e;text-align:left;box-shadow:0 15px 55px #000c}
+#panel:has(.r58-board)>#splash,#panel:has(.r58-board)>h1{display:none}
+.r58-board{height:100%;display:flex;flex-direction:column;gap:.55em;padding:clamp(8px,1.5vw,22px);background:linear-gradient(130deg,#17162bef,#27203be8 65%,#142c45ed),var(--r58-bg) center/cover;overflow:hidden;color:#fff;font-size:clamp(11px,1.38vw,18px)}
+.r58-board header{flex:none;display:flex;justify-content:space-between;align-items:center;border-bottom:2px solid #d8af81;padding:0 .35em .42em;gap:1em}.r58-board header small{color:#ebc89a;letter-spacing:.11em;font-weight:800}.r58-board h2{font-size:clamp(19px,3.05vw,40px);margin:.1em 0;line-height:1.05;letter-spacing:-.035em}.r58-logo{width:clamp(70px,13vw,190px);height:8dvh;object-fit:contain}.r58-content{flex:1;min-height:0;overflow:auto;display:flex;flex-direction:column;gap:.55em;overscroll-behavior:contain;touch-action:pan-y;padding:0 .3em}.r58-board footer{display:flex;justify-content:flex-end;gap:.6em;flex:none;padding:.1em .25em}.r58-board button.r58-action{margin:0;min-width:9em;border:1px solid #ffd3a8;background:linear-gradient(135deg,#bd4074,#642a61);border-radius:6px;padding:.5em 1.15em;min-height:clamp(38px,7dvh,62px);font-weight:900;font-size:1.08em}.r58-board button.r58-action:disabled{opacity:.55}.r58-score{display:grid;grid-template-columns:1fr auto 1fr;gap:.45em;align-items:center;flex:none;background:#0f1633df;border:1px solid #ffffff30;border-radius:8px;padding:.3em .65em}.r58-score>div{display:flex;align-items:center;gap:.55em;min-width:0}.r58-score>div:last-child{flex-direction:row-reverse}.r58-score img{width:3em;height:3em;object-fit:contain}.r58-score span{font-size:.94em;min-width:0}.r58-score strong{margin-left:auto;font-size:2.3em;font-variant-numeric:tabular-nums;color:#ffe6b2;line-height:1}.r58-score>div:last-child strong{margin-left:0;margin-right:auto}.r58-score em{font-style:normal;color:#dfd3e9;font-size:1.8em}.r58-actor{display:grid;grid-template-columns:minmax(0,38%) minmax(0,62%);min-height:0;align-items:center;gap:.5em;flex:1;background:linear-gradient(90deg,#b96eb329,transparent 75%);border-radius:8px;overflow:hidden}.r58-person{width:100%;height:100%;min-height:0;max-height:50dvh;object-fit:contain;object-position:center bottom;filter:drop-shadow(0 4px 16px #0008)}.r58-speech{border-left:3px solid #ebbf8a;padding:.7em 1em;background:#0d172de0;border-radius:0 9px 9px 0;margin-right:.5em}.r58-speech b{display:block;color:#ffe4b6;font-size:1.35em;margin:.15em 0}.r58-speech p{font-size:clamp(14px,2vw,26px);line-height:1.55;margin:.3em 0 .45em;word-break:keep-all}.r58-speech small{color:#b9c8e1}.r58-note{background:#17192fbb;border-left:3px solid #c6a2dc;padding:.5em .75em;border-radius:4px;color:#f5e3cb;line-height:1.45;flex:none}.r58-metrics{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.3em}.r58-metrics span{background:#111b31a8;border:1px solid #ffffff17;padding:.35em .55em;border-radius:4px;line-height:1.4}.r58-metrics span b{display:block;color:#fff0c8}.r58-brief-clubs{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:.7em;flex:none}.r58-brief-clubs .club-card{height:22dvh;min-height:0;overflow:hidden}.r58-brief-clubs> b{font-size:1.8em;color:#ffe1a6}.r58-brief .r58-actor{min-height:20dvh}.r58-brief .r58-person{max-height:26dvh}.r58-brief .r58-metrics span:last-child{grid-column:1/-1}.r58-result.win header{border-color:#efc779}.r58-result.loss header{border-color:#a7b9dc}.r58-result.loss{background:linear-gradient(120deg,#151b33f0,#28334ee8),var(--r58-bg) center/cover}.r58-result .r58-actor{min-height:29dvh}.r58-records{flex:none;background:#101a30d9;padding:.5em;border-radius:6px;touch-action:pan-y}.r58-records summary{cursor:pointer;color:#f8d49c;font-weight:800;padding:.3em}.r58-records .match-records{overflow:auto;max-height:42dvh}.r58-summary{display:flex;align-items:baseline;justify-content:space-between;gap:.5em;padding:.25em .65em;background:#111a31;flex:none}.r58-summary strong{font-size:1.65em;color:#ffdc9d}.r58-games{display:flex;gap:.35em;flex:none}.r58-gamecell{flex:1;min-width:0;display:grid;gap:.1em;text-align:center;padding:.3em;background:#151e36;border:1px solid #ffffff25;border-radius:6px}.r58-gamecell b{font-size:1.45em;line-height:1.1}.r58-gamecell small{font-size:.78em}.r58-gamecell .good{color:#a3f0cd}.r58-gamecell .bad{color:#f5b2b9}.r58-recap-grid{display:grid;grid-template-columns:1.2fr 1fr;gap:.55em;flex:none}.r58-awards{display:grid;grid-template-columns:1fr 1fr;gap:.4em}.r58-award{display:flex;flex-direction:column;align-items:center;text-align:center;gap:.15em;padding:.3em;background:#131a30;border:1px solid #a6b9da;border-radius:7px;min-width:0}.r58-award.best{border-color:#f0c46f;background:linear-gradient(#67493055,#131a30)}.r58-award.worst{background:linear-gradient(#3f4f7155,#131a30)}.r58-award>small{color:#f0d5ae;font-weight:900;letter-spacing:.12em}.r58-award-art{height:24dvh;width:100%;object-fit:contain;object-position:center bottom}.r58-award strong{font-size:1.1em}.r58-award span,.r58-award em{font-size:.78em;line-height:1.3}.r58-award em{font-style:normal;color:#d9c4a1}.r58-recap-info h3{margin:.2em 0;color:#ffe3b6}.r58-recap-info .r58-metrics{font-size:.82em}.r58-recap-info .r58-note{margin-top:.3em;font-size:.85em}.r58-recap-dialog{display:grid;grid-template-columns:1fr 1fr;gap:.4em;flex:none}.r58-recap-dialog .r58-actor{grid-template-columns:25% 75%;min-height:12dvh}.r58-recap-dialog .r58-person{height:14dvh}.r58-recap-dialog .r58-speech{padding:.3em .5em}.r58-recap-dialog .r58-speech p{font-size:.95em;line-height:1.35}.r58-recap-dialog .r58-speech b{font-size:1em}.r58-recap-dialog .r58-speech small{font-size:.72em}.r58-recap .r58-content{gap:.35em}.r58-recap .r58-board footer{padding:0}.r58-live .r58-person{max-height:66dvh}.r58-live .r58-actor{min-height:0}.r58-live .r58-content{overflow:hidden}
+@media(max-height:480px){.r58-board{gap:.3em;padding:.4em}.r58-board header{padding-bottom:.15em}.r58-logo{height:6dvh}.r58-score img{width:2.3em;height:2.3em}.r58-recap-grid{gap:.25em}.r58-award-art{height:19dvh}.r58-board .r58-action{min-height:32px}.r58-brief-clubs .club-card{height:19dvh}}
+
+main:has(.r58-board){touch-action:pan-y}.r58-brief-clubs .club-portrait{object-fit:contain;object-position:center top}.r58-award-line{font-size:.87em;line-height:1.4;margin:.25em 0 .1em;padding:.32em .45em;background:#10192ecc;border-radius:4px;color:#f5e3cb;word-break:keep-all}.r58-award-art{height:20dvh}.r58-recap .r58-content{gap:.3em}.r58-recap-info .r58-metrics span{padding:.25em .45em}
+@media(max-height:620px){.r58-board{gap:.3em;padding:.45em}.r58-logo{height:6dvh}.r58-board h2{font-size:clamp(19px,2.8vw,32px)}.r58-recap .r58-award-art{height:19dvh}.r58-recap .r58-gamecell{padding:.2em}.r58-recap-info .r58-metrics{gap:.2em}.r58-brief .r58-actor{min-height:18dvh}.r58-brief-clubs .club-card{height:19dvh}}
+
 </style><main id="gameRoot"><canvas id="cv" width="1600" height="900"></canvas><div id="score"></div><div id="info"></div><button id="pause">Ⅱ</button><div id="toast"></div><div id="pitchRead"></div><div id="callout"></div><div id="playerBanner" aria-live="polite"></div><div id="broadcastCaption" hidden role="status" aria-live="polite"><span class="broadcast-role"></span><span class="broadcast-text"></span></div><div id="catcherSign"></div><div id="pad"><div id="knob"></div></div><div id="acts"></div><div id="releaseControl" hidden><span id="releaseLabel">릴리스</span><span id="releaseTrack" aria-hidden="true"><span id="releaseZone"></span><span id="releaseMarker"></span></span></div><div id="overlay"><article id="panel">경기장 준비 중…</article></div></main><style>
 /* R54: goods gallery. Reset inherited modal article geometry inside product tiles. */
 .goods-stage{width:100%;max-width:1600px;box-sizing:border-box;margin:auto;padding:clamp(8px,1.4vw,22px);padding-bottom:clamp(20px,5vh,48px)}
@@ -1299,6 +1309,7 @@ function finishPlay(label){
  recordPlateResult(label);ledger.push(summary()+' · '+label);phase('result');msg(label);resultFX(label);
  const call=pitchCalls[label.split(' · ')[0]];
   if(call){umpireCall(call);announce(label==='헛스윙'?'swing_miss':call,call==='strikeout'||call==='ball_four'||call==='hit_by_pitch'?2:1);if(S.balls===3&&S.strikes===2)announce('full_count',2);}
+ if(S.pa)r58Queue(label);
 }
 function walk(label='볼넷'){const before=S.score[S.half];let n=batterId();if(label==='볼넷')eventXP(S.half,n,'eye');for(let b=1;b<=3;b++){let old=S.bases[b];S.bases[b]=n;if(old==null){n=null;break}n=old}if(n!=null){S.score[S.half]++;if(S.statPA)S.statPA.scorers.push(n);playMatchSound('rally',.30)}advanceOrder();finishPlay(label+' · 1루 출루');announcePlay(label,before)}
 // Reticle and collision share normalized radii. R46 keeps direct aim, adds a late-flight guide.
@@ -1462,7 +1473,7 @@ function finishBaseAction(a,out){if(a.resolved)return;a.resolved=true;a.out=out;
  a.endAt=S.t+.85;msg(a.kind==='steal'?(out?'도루 실패 · 아웃':'도루 성공 · '+a.dest+'루'):(out?'견제 아웃':'견제 세이프'));ledger.push(summary()+' · '+S.message);lastUI='';
 }
 function baseActionStep(dt){const a=S.baseAction,r=a.r,b=S.ball,bag=B[a.dest];
- if(a.resolved){if(S.t>=a.endAt){const kind=a.kind,pa=a.pa;S.baseAction=null;S.ball=null;S.runs=[];S.pitch=null;S.pa=pa;if(S.outs>=3||pa){phase('result');S.t=2;next();}else ready();}return;}
+ if(a.resolved){if(S.t>=a.endAt){if(r58Enabled()&&current.r58Pending){const e=current.r58Pending;current.r58Pending=null;r58Freeze(...e);return;}const kind=a.kind,pa=a.pa;S.baseAction=null;S.ball=null;S.runs=[];S.pitch=null;S.pa=pa;if(S.outs>=3||pa){phase('result');S.t=2;next();}else ready();}return;}
  move(a.recv,bag,fieldSpeed(a.recv),dt);
  if(a.kind==='steal'){r.speed=Math.min(runnerMax(r),r.speed+runnerAccel(r)*dt);r.progress=Math.min(1,r.progress+r.speed*dt/27.43);r.pos=pt(mix(B[a.from].x,bag.x,r.progress),mix(B[a.from].y,bag.y,r.progress));if(r.progress>.86&&r.slideAt==null)slideRunner(r);}
  else {if(S.t>a.returnDelay){r.speed=Math.min(runnerMax(r),r.speed+13*(1+boostValue(r))*dt);a.lead=Math.max(0,a.lead-r.speed*dt);}r.pos=pt(mix(bag.x,B[a.dir].x,a.lead/27.43),mix(bag.y,B[a.dir].y,a.lead/27.43));if(a.lead<1.8&&a.lead>0&&r.slideAt==null){slideRunner(r);r.slideDir*=-1;}}
@@ -1761,21 +1772,21 @@ if(S.outs>=3&&S.phase!=='change'){
  S.lines[S.half][S.inning-1]=S.score[S.half]-S.halfRuns;phase('change');
  const endsHere=S.inning>=innings&&(S.half?S.score[0]!==S.score[1]:S.score[1]>S.score[0]);
  if(!endsHere)announce('side_change',0);
- return;
+ r58Inning(true);return;
 }if(S.half&&S.inning>=innings&&S.score[1]>S.score[0])return over();if(S.outs>=3){if(S.inning>=innings&&(!S.half&&S.score[1]>S.score[0]||S.half&&S.score[1]!==S.score[0]))return over();S.half=1-S.half;if(!S.half)S.inning++;S.bases=[null,null,null,null];if(S.inning>innings){let order=S.order[S.half];S.bases[1]=lineupPlayer(S.half,(order+8)%9);S.bases[2]=lineupPlayer(S.half,(order+7)%9)}S.outs=0;S.balls=0;S.strikes=0;S.statResponsibility[S.half]={};S.halfRuns=S.score[S.half];S.halfHits=S.hits[S.half];S.until=0;enterBatter();
  if(S.inning===innings+1&&S.half===0)announce('extras',2);
  else if(S.inning===innings&&S.half===own()&&S.score[own()]<=S.score[1-own()])announce('last_attack',2);
- return;
+ r58Inning(false);return;
 }if(S.pa)enterBatter();else ready()}
 function over(){const ours=S.score[own()],theirs=S.score[1-own()];S.lines[S.half][S.inning-1]=S.score[S.half]-S.halfRuns;phase('end');
  const info=settle(),title=S.score[0]===S.score[1]?'무승부':teamData(Number(S.score[1]>S.score[0])).name+' 승리';
  playing=false;
- panel(title,'<img class="r49-game-end" alt="게임셋" src="'+SRC.fx_end+'">'+(current.seriesLabel?'<p>'+current.seriesLabel+' 종료</p>':'')+'<p>'+summaryForResult()+'</p>'+(info?'<p>'+info+'</p>':'')+matchBoxScore(),[['계속',pages[mode==='friendly'?'friendly':mode==='cup'?'cup':'league']]]);
+ r58Result(ours,theirs,info);
  umpireCall('game_set',true);
  announce(ours===theirs?'draw':ours<theirs?'loss':current.walkoff?'walkoff':'win',4,true);
 }
 function summaryForResult(){return league[current.opponent].name+' '+S.score[current.away?1:0]+' : '+S.score[current.away?0:1]+' 가이아 레드'}
-function tick(dt){clock+=dt;S.t+=dt;let k=S.phase;if(k!=='live'&&(!userDef()||k==='ready')&&(!userBat()||swing===null)){let v=userBat()?5.6:4.05;let mx=userDef()?2.45*oldZone.x/zoneSize.bat.x:2.45,my=userDef()?1.65*oldZone.y/zoneSize.bat.y:2.05;aim[0]=between(aim[0]+stick[0]*dt*v*(userDef()?-1:1),-mx,mx);aim[1]=between(aim[1]+stick[1]*dt*v,-my,my)}
+function tick(dt){if(r58MaybeFreeze())return;clock+=dt;S.t+=dt;let k=S.phase;if(k!=='live'&&(!userDef()||k==='ready')&&(!userBat()||swing===null)){let v=userBat()?5.6:4.05;let mx=userDef()?2.45*oldZone.x/zoneSize.bat.x:2.45,my=userDef()?1.65*oldZone.y/zoneSize.bat.y:2.05;aim[0]=between(aim[0]+stick[0]*dt*v*(userDef()?-1:1),-mx,mx);aim[1]=between(aim[1]+stick[1]*dt*v,-my,my)}
 if(k==='flight'&&userBat()&&!power&&!S.manualBatAim&&swing===null){const p=S.pitch,u=clamp(S.t/p.secs);if(u>=.48){const strength=clamp((u-.48)/.22);const tx=between(p.x,-1.05,1.05)*strength*.88,ty=between(p.z,-1.05,1.05)*strength*.88;const a=1-Math.exp(-dt*15);aim[0]=mix(aim[0],tx,a);aim[1]=mix(aim[1],ty,a)}}
 if(k==='walkup'&&S.t>=1.7)ready();else if(k==='change'&&S.t>=2.6)next();else if(k==='ready'&&!userDef()&&S.t>1.0)startPitch();else if(k==='wind'&&S.t>=.95)launch();else if(k==='flight'){let p=S.pitch;if(!userBat()&&!p.cpuPlanned&&S.t>=p.secs*.60)planCpuSwing(p);if(!userBat()&&p.chase&&S.t>=p.cpuTime&&swing===null){swing=clock;S.swingAim=p.cpuAim}if(S.t>=p.secs)judge()}else if(k==='live')live(dt);else if(k==='result'&&S.t>(S.pa?1.65:.88))next()}
 function proj(p){let d=1+.054*p.y/2;return [800+32.3*p.x/d,(812+1.36*p.y)/d]}
@@ -2684,6 +2695,7 @@ function pairNow(){
 }
 let viewedRound=0,viewedPair=0;
 function openLeague(){
+ const pending=Object.values(r58Book()).find(r=>r.closed&&!r.reviewed);if(pending){r58Recap(pending);return;}
  viewedRound=Math.min(17,Math.floor(career.index/3));
  viewedPair=schedule()[viewedRound].findIndex(p=>p.includes(0));
  leaguePage();
@@ -2714,7 +2726,7 @@ function leaguePage(){
  '<button class="arcade-tab" id="lateGame">후반 조작</button><button class="arcade-tab" id="autoGame">자동 경기</button>':
  career.phase==='done'?'<button class="arcade-tab primary-tab" id="newSeason">다음 시즌</button>':
  '<button class="arcade-tab" id="currentRound">가이아 다음 경기</button>';
- uiPage('league','<div class="league-stage"><div class="screen-heading"><h1>'+ico(4)+title+'</h1><span>시즌 '+career.season+' · '+career.index+' / 54 경기</span></div>'+
+ uiPage('league','<div class="league-stage"><div class="screen-heading"><h1>'+ico(4)+title+'</h1><span>시즌 '+career.season+' · '+career.index+' / 54 경기 · '+(career.phase==='league'?r58SeasonNote(Math.min(18,Math.floor(career.index/3)+1)).split(' · ')[0]:career.phase==='post'?'포스트시즌':career.history.at(-1)?.result||'시즌 종료')+'</span></div>'+
  '<div class="league-body"><section class="league-draw"><div class="league-toolbar">'+selectors+'<span class="league-game-number">'+matchLabel+'</span></div>'+
  '<div class="duel-card">'+clubCard(pair[0],'홈')+'<strong class="versus" aria-label="대">VS</strong>'+clubCard(pair[1],'원정')+'</div>'+
  '<div class="game-start-row">'+controls+'</div>'+fixtures+'</section><aside class="glass league-standings"><h2>'+ico(11)+'리그 순위</h2>'+standings+'</aside></div></div>');
@@ -2756,6 +2768,7 @@ function settle(){
  current.done=true;commitRecords();
  const mine=own(), ours=S.score[mine], theirs=S.score[1-mine], win=ours>theirs;
  const type=mode, t=current.opponent;
+ const r58rec=(type==='league'||type==='post')?r58Series(type,t):null;const r58OldRound=career.series?.round;
  if(type==='friendly'){save();return '';}
  if(type==='cup'){
   career.cup.push({opponent:t,won:win});
@@ -2774,7 +2787,7 @@ function settle(){
  const tickets=Math.round(crowd*.3);
  const {goods,goodsDetail}=settleGoods(S.records[mine],current.away?500:crowd);
  const wages=third?180:0,cost=current.away?55:130,net=tickets+goods-cost-wages;
- career.bank+=net;career.receipts.push({opponent:t,crowd,tickets,goods,goodsDetail,wages,cost,net});
+ career.bank+=net;const receipt={opponent:t,crowd,tickets,goods,goodsDetail,wages,cost,net};career.receipts.push(receipt);r58Capture(r58rec,mine,ours,theirs,receipt);
  career.fatigue=career.fatigue.map((f,i)=>Math.round(between(f+S.loads[mine][i]*1.2+(S.loads[mine][i]?4:0)-35-(third?35:0),0,100)));
  applyMatchXP();
  if(type==='league'){
@@ -2798,6 +2811,7 @@ function settle(){
   }else if(series.l===(series.round==='준결승'?2:3))finishSeason(series.round+' 탈락');
   else if(series.round==='결승'&&series.w===3)finishSeason('우승');
  }
+ if(r58rec&&(third||type==='post'&&(career.phase==='done'||career.series?.round!==r58OldRound))){r58rec.closed=true;r58rec.expected=type==='league'?3:Math.max(...r58rec.games.map(g=>g.no));r58rec.rankAfter=r58Rank();current.r58ClosedKey=r58rec.key;}
  const ok=save();
  return '티켓 '+tickets+' · 굿즈 '+goods+' · 비용 '+cost+' · 주급 '+wages+' · 순액 '+cash(net)+(ok?'':' · 저장 공간을 확인하세요');
 }
@@ -2817,6 +2831,7 @@ function eventXP(side,n,k,amount=1){
  const key=n+':'+k;current.events[key]=(current.events[key]??0)+amount;
 }
 function beginUI(type,against,count,choice='full',away=false){
+ if((type==='league'||type==='post')&&r58Brief(type,against,count,choice,away))return;
  mode=type;opponent=against;innings=count;control=choice;playing=true;resetSubtitles();
  const boost=[0,120,60,0,100,30,-90,10,-60,-30];
  const crowd=away?0:between(850+boost[against]+career.last.reduce((a,b)=>a+b,0)*30,650,1150);
@@ -2834,6 +2849,7 @@ function beginUI(type,against,count,choice='full',away=false){
    umpireCall('play_ball');
    announce('intro',2);
    if(S.half===own()){current.firstBatter=true;announce('first_batter',0)}
+   r58Inning(false);
   }
  }
 }
@@ -2908,6 +2924,92 @@ function recordPitch(side,n,p,load,prior){
  if(kind===0&&fatigue<55&&Math.abs(p.x)<=1&&Math.abs(p.z)<=1)eventXP(side,n+9,'velocity',.25);
  if(load===15&&fatigue<75)eventXP(side,n+9,'stamina');
  if(load===25&&fatigue<75)eventXP(side,n+9,'stamina');
+}
+
+// R58: presentation state is independent of baseball RNG and growth.
+let r58Seed=0x58bace, r58LastLines={};
+function r58Pick(a){r58Seed=(Math.imul(r58Seed,1664525)+1013904223)>>>0;return a[r58Seed%a.length];}
+function r58Line(key,lines){const pool=lines.filter(x=>x!==r58LastLines[key]);return r58LastLines[key]=r58Pick(pool.length?pool:lines);}
+function r58Rank(){return orderTeams().findIndex(r=>r.i===0)+1;}
+function r58SceneArt(t,n){return menuPortrait(league[t],n,'detail');}
+function r58Actor(t,n,caption,line){return '<div class="r58-actor">'+artTag(r58SceneArt(t,n),'r58-person')+'<div class="r58-speech"><small>'+league[t].name+' · '+positions[n]+'</small><b>'+league[t].players[n]+'</b><p>'+line+'</p><small>'+caption+'</small></div></div>';}
+function r58Board(title,kicker,body,actions,extra=''){
+ panel('', '<section class="r58-board '+extra+'" style="--r58-bg:'+cssImage(ui.stadium)+'"><header><div><small>'+kicker+'</small><h2>'+title+'</h2></div>'+artTag(ui.logo,'r58-logo')+'</header><div class="r58-content">'+body+'</div><footer>'+actions.map(([label],i)=>'<button class="r58-action" data-r58-action="'+i+'">'+label+'</button>').join('')+'</footer></section>',[]);
+ id('panel').querySelectorAll('[data-r58-action]').forEach(b=>b.onclick=()=>{if(b.disabled)return;id('panel').querySelectorAll('[data-r58-action]').forEach(x=>x.disabled=true);actions[+b.dataset.r58Action][1]();});
+}
+function r58Enabled(){return playing&&current&&mode!=='practice'&&control!=='auto';}
+function r58Score(){return '<div class="r58-score">'+[0,1].map(i=>'<div>'+artTag(league[statTeam(i)].logo)+'<span>'+league[statTeam(i)].name+'</span><strong>'+S.score[i]+'</strong></div>').join('<em>:</em>')+'</div>';}
+function r58Freeze(title,t,n,line,caption=''){
+ if(!r58Enabled())return;
+ const kickoff=S.inning+'회 '+(S.half?'말':'초');
+ r58Board(title,kickoff+' · '+teamData(S.half).name+' 공격',r58Score()+r58Actor(t,n,caption,line),[['경기 계속',resume]],'r58-live');
+}
+function r58Inning(end=false){
+ if(!r58Enabled())return;
+ const mine=own(),attack=S.half===mine,run=S.score[S.half]-S.halfRuns;
+ const n=end?(attack?r58Pick(S.lineups[mine]):S.pitcher[mine]):attack?batterId():S.pitcher[mine];
+ const line=end?(attack?(run?r58Line('endHit',['좋아, 이번 공격에서 점수를 냈어. 다음 수비도 집중하자.','득점은 했지만 아직 끝난 게 아니야.']):r58Line('endNoHit',['이번 공격은 여기까지. 다음 타석에서 다시 해보자.','점수를 못 냈네. 수비부터 차분하게.'])):(run?'실점은 했지만 더 내주지 않도록 하자.':'이번 이닝은 막았어. 이제 공격이야.')):(S.inning>innings?'연장전이야. 한 점, 한 아웃이 중요해.':attack?(S.inning===innings&&S.score[mine]<=S.score[1-mine]?'마지막까지 포기하지 말자. 출루부터.':r58Line('startBat',['첫 공부터 잘 보자.','한 타석씩 집중하자.','주자가 나가면 기회를 살리자.'])):r58Line('startPitch',['수비 위치 확인. 한 아웃씩 잡자.','볼넷부터 조심하자.','첫 타자부터 승부하겠어.']));
+ if(!end){current.r58HalfEvents=0;current.r58Pending=null;}
+ r58Freeze(S.inning+'회 '+(S.half?'말':'초')+(end?' 종료':' 시작'),0,n,line,end?run+'득점 · '+(S.hits[S.half]-S.halfHits)+'안타':attack?'가이아 레드 공격':'가이아 레드 수비');
+}
+function r58Queue(label){
+ if(!r58Enabled())return;
+ const k=label.split(' · ')[0],side=S.half,t=statTeam(side),d=statTeam(1-side),bat=S.finishedBatter??batterId(),pn=S.pitcher[1-side];
+ const before=S.statPA?.score??S.score[side],runs=Math.max(0,S.score[side]-before),rival=S.score[1-side];
+ const changes=S.records[1-side].map((r,n)=>r.e-(current.r58Errors?.[1-side]?.[n]||0));
+ current.r58Errors=S.records.map(rs=>rs.map(r=>r.e));
+ const err=changes.findIndex(x=>x>0);let e=null,major=false;
+ if(k==='홈런'){e=['HOME RUN',t,bat,r58Line('hr',['제대로 맞았어! 끝까지 날아갔네!','좋았어! 이 흐름 그대로 가자.','이번 타석은 놓치지 않았어.']),runs+'득점'];major=true;}
+ else if(runs>0&&before<rival&&S.score[side]>rival){e=['역전!',t,bat,'드디어 앞서간다! 이제 지켜야 해.',runs+'득점 · 리드 전환'];major=true;}
+ else if(err>=0){e=['수비 실책',d,err,r58Line('err',['내 실수야. 다음 공부터 집중할게.','송구를 더 정확하게 했어야 했어.','이번 실수는 잊지 않을게.']),k];major=true;}
+ else if(runs>0){e=[S.score[side]===rival?'동점!':'득점',t,bat,r58Line('run',['좋아, 점수가 들어왔어.','한 점 더! 다음 타자도 부탁해.']),runs+'득점'];major=true;}
+ else if(k==='삼진 아웃'){e=side===own()?['삼진',t,bat,r58Line('so',['타이밍이 늦었어. 다음엔 놓치지 않을게.','이번엔 당했네. 다음 타석에서 갚아주겠어.']),S.outs+'아웃']:['STRIKE OUT',d,pn,r58Line('pk',['좋아, 삼진!','노린 코스로 들어갔어.','한 아웃 더 잡았어.']),S.outs+'아웃'];}
+ else if(k==='뜬공 아웃'&&S.captionCaughtBy!=null&&S.field?.[S.captionCaughtBy]){const f=S.field[S.captionCaughtBy];e=['캐치!',d,f.n,r58Line('catch',['잡았어!','공에서 눈을 떼지 않았어.']),S.outs+'아웃'];}
+ else if(S.ball&&S.outs-(S.captionOuts??S.outs)>=2){const n=S.outFielder?.n??S.owner?.n;if(Number.isInteger(n))e=['더블 플레이',d,n,'한 번에 두 아웃! 수비 좋았어.',S.outs+'아웃'];}
+ else if(k==='3루타'||k==='2루타')e=[k,t,bat,r58Line('extra',['좋아, 득점권이야.','여기서 한 점 만들자.']),k];
+ if(e&&(major||(current.r58HalfEvents||0)<1&&e[1]===0)){current.r58Pending=e;current.r58HalfEvents=(current.r58HalfEvents||0)+1;}
+}
+function r58MaybeFreeze(){if(!r58Enabled()||!current.r58Pending||S.phase!=='result'||S.baseAction||S.t<.65)return false;const e=current.r58Pending;current.r58Pending=null;r58Freeze(...e);return true;}
+// Persist exact per-game results; never reconstruct missing historical box scores.
+function r58Book(){return career.r58Series??={};}
+function r58Key(type){return type==='league'?'L'+Math.floor(career.index/3):type==='post'?'P'+career.series.round:null;}
+function r58Series(type,t,create=true){const key=r58Key(type);if(!key)return null;const book=r58Book();return book[key]||(create?(book[key]={key,season:career.season,opponent:t,type,startIndex:career.index,round:type==='league'?Math.floor(career.index/3)+1:career.series.round,rankBefore:r58Rank(),games:[],briefed:false,closed:false}):null);}
+function r58SeasonNote(round){if(round===1)return '정규리그 개막 · 10개 구단, 18번의 3연전. 상위 4개 구단이 포스트시즌에 진출합니다.';if(round===10)return '후반기 시작 · 남은 9번의 3연전이 순위를 결정합니다.';if(round>=16)return '시즌 막바지 · 포스트시즌 진출권 경쟁. 남은 '+(19-round)+'번의 3연전.';return '정규리그 '+round+' / 18 라운드 · 현재 '+r58Rank()+'위';}
+function r58Brief(type,t,count,choice,away){
+ const rec=r58Series(type,t);if(!rec||rec.briefed)return false;
+ const round=rec.round,opp=league[t],our=career.table[0],their=career.table[t],partial=type==='league'&&career.index%3>0;
+ const n=r58Pick([0,3,7,starter]);
+ r58Board(type==='league'?(partial?round+'라운드 진행 브리핑':round+'라운드 개막'):round+' 개막','SEASON '+career.season+' · '+(type==='league'?'SERIES PREVIEW':'POSTSEASON'),'<div class="r58-brief-clubs">'+clubCard(0,away?'원정':'홈')+'<b>VS</b>'+clubCard(t,away?'홈':'원정')+'</div><div class="r58-note">'+(type==='league'?r58SeasonNote(round):round+' · '+(round==='준결승'?'3전 2선승':'5전 3선승'))+'</div><div class="r58-metrics"><span>가이아 레드 '+r58Rank()+'위 · '+our.w+'승 '+our.l+'패 '+our.t+'무</span><span>'+opp.name+' '+(orderTeams().findIndex(x=>x.i===t)+1)+'위 · '+their.w+'승 '+their.l+'패 '+their.t+'무</span><span>상대 특징 · '+opp.style+'</span></div>'+r58Actor(0,n,'시리즈 각오',r58Line('brief',['이번 상대도 만만치 않아. 첫 경기부터 집중하자.','한 경기씩 차분하게 잡아가자.','지금까지 훈련한 것을 보여줄 차례야.'])),[['돌아가기',openLeague],['경기 시작',()=>{rec.briefed=true;beginUI(type,t,count,choice,away);}]],'r58-brief');
+ return true;
+}
+function r58Capture(rec,mine,ours,theirs,receipt){
+ if(!rec)return;const gameNo=rec.type==='league'?career.index%3+1:career.series.w+career.series.l+1;
+ if(rec.games.some(g=>g.no===gameNo))return;
+ rec.games.push({no:gameNo,ours,theirs,away:!!current.away,crowd:receipt.crowd,net:receipt.net,tickets:receipt.tickets,goods:receipt.goods,cost:receipt.cost,wages:receipt.wages,hits:S.hits[mine],againstHits:S.hits[1-mine],errors:S.errors[mine],records:S.records[mine].map(r=>({...r})),innings:[...S.lines[mine]],againstInnings:[...S.lines[1-mine]]});
+}
+function r58Awards(games){
+ const rows=Array.from({length:12},blankRecord);for(const g of games)g.records.forEach((r,n)=>statsAdd(rows[n],r));
+ const eligible=rows.map((r,n)=>{const pitcher=n>=9,op= pitcher?r.bf:r.pa;if(op<3)return null;
+ // Opportunity-adjusted impact; small samples shrink toward neutral. No growth/economy changes.
+ const raw=pitcher?(r.pk*.55-r.pr*1.65-r.ph*.30-r.pbb*.48-r.phbp*.40-r.phr*.5-r.e*1.0+r.ip*.25):(r.h*.95+r.d*.35+r.t*.7+r.hr*1.5+r.rbi*.7+r.r*.65+r.bb*.45+r.hbp*.35+r.sb*.4-r.cs*.8-r.so*.48-r.gidp*.8-r.e*1.2-(r.ab-r.h-r.so)*.12);
+ const score=raw*9/(op+5),detail=pitcher?ipText(r.ip)+'이닝 · '+r.pk+'탈삼진 · '+r.pr+'실점 · '+r.pbb+'볼넷 · '+r.ph+'피안타':r.ab+'타수 '+r.h+'안타 · '+r.hr+'홈런 · '+r.rbi+'타점 · '+r.so+'삼진 · '+r.e+'실책'+(r.cs?' · '+r.cs+'도루실패':'');return {n,score,detail};}).filter(Boolean).sort((a,b)=>b.score-a.score||a.n-b.n);
+ return {best:eligible[0]??null,worst:eligible.length>1?eligible.at(-1):null};
+}
+function r58AwardCard(label,a,win,line){return '<div class="r58-award '+(win?'best':'worst')+'"><small>'+label+'</small>'+(a?artTag(r58SceneArt(0,a.n),'r58-award-art')+'<strong>'+league[0].players[a.n]+'</strong><span>'+a.detail+'</span><em>평가 '+a.score.toFixed(2)+'</em><p class="r58-award-line">'+line+'</p>':'<p>평가 대상 기록 부족</p>')+'</div>';}
+function r58Recap(rec){
+ const g=rec.games,expected=rec.expected??3,w=g.filter(x=>x.ours>x.theirs).length,l=g.filter(x=>x.ours<x.theirs).length,d=g.length-w-l,missing=expected-g.length,aw=r58Awards(g),sum=k=>g.reduce((a,b)=>a+(b[k]||0),0);
+ const title=rec.type==='league'?rec.round+'라운드 결산':rec.round+' 결산';
+ const matches=Array.from({length:expected},(_,i)=>{const x=g.find(v=>v.no===i+1);return '<div class="r58-gamecell"><small>'+(i+1)+'차전</small>'+(x?'<b>'+x.ours+' : '+x.theirs+'</b><span class="'+(x.ours>x.theirs?'good':x.ours<x.theirs?'bad':'')+'">'+(x.ours>x.theirs?'승리':x.ours<x.theirs?'패배':'무승부')+'</span><small>안타 '+x.hits+' · 실책 '+x.errors+'</small>':'<span>이전 버전 기록 없음</span>')+'</div>';}).join('');
+ const notes=rec.type==='league'&&rec.round===18?(career.phase==='post'?'정규리그 종료 · '+rec.rankAfter+'위, 준결승 진출!':'정규리그 종료 · '+rec.rankAfter+'위, 포스트시즌 진출 실패.'):career.phase==='done'?'시즌 종료 · '+(career.history.at(-1)?.result||'시즌 종료'):rec.type==='post'&&career.phase==='post'?'다음 단계 · '+career.series.round:'다음 3연전 준비 · 훈련 및 선수 관리';
+ const speech=w>l?'다음에도 이 흐름을 이어가자.':w<l?'다음 시리즈에서 만회하자.':'다음 경기엔 한 점 더 만들자.',worstSpeech='아쉬운 기록이야. 다음엔 달라질게.';
+ r58Board(title,'SEASON '+rec.season+' · '+league[rec.opponent].name,'<div class="r58-summary"><strong>'+w+'승 '+l+'패 '+d+'무</strong><span>'+ (missing?'기록 확인 '+g.length+'/'+expected+'경기':(rec.type==='league'?'3연전 결산':'포스트시즌 결산'))+'</span></div><div class="r58-games">'+matches+'</div><div class="r58-recap-grid"><div class="r58-awards">'+r58AwardCard('MVP',aw.best,true,speech)+r58AwardCard('WORST',aw.worst,false,worstSpeech)+'</div><div class="r58-recap-info"><h3>시리즈 상황판</h3><div class="r58-metrics"><span>득점 / 실점 <b>'+sum('ours')+' / '+sum('theirs')+'</b></span><span>안타 / 실책 <b>'+sum('hits')+' / '+sum('errors')+'</b></span><span>홈 관중 <b>'+sum('crowd').toLocaleString('ko-KR')+'명</b></span><span>티켓 / 굿즈 <b>'+cash(sum('tickets'))+' / '+cash(sum('goods'))+'</b></span><span>운영비 / 주급 <b>'+cash(sum('cost'))+' / '+cash(sum('wages'))+'</b></span><span>순수익 <b>'+cash(sum('net'))+'</b></span><span>리그 순위 <b>'+rec.rankBefore+'위 → '+rec.rankAfter+'위</b></span></div><small>'+ (missing?'이전 버전 경기의 상세 기록은 평가·합계에서 제외했습니다.':'타자 타석, 투수 상대 타자 수로 출전 기회를 보정한 평가입니다.')+'</small><div class="r58-note">'+notes+'</div></div></div>',[['구단으로 돌아가기',()=>{rec.reviewed=true;save();openLeague();}]],'r58-recap');
+}
+function r58AfterGame(){const rec=current?.r58ClosedKey&&r58Book()[current.r58ClosedKey];if(rec?.closed&&!rec.reviewed){r58Recap(rec);return;}pages[mode==='friendly'?'friendly':mode==='cup'?'cup':'league']();}
+function r58Result(ours,theirs,info){
+ const win=ours>theirs,draw=ours===theirs,mine=current.away?0:1,aw=r58Awards([{records:S.records[mine]}]),n=(win?aw.best:aw.worst)?.n??S.pitcher[mine];
+ const line=draw?'끝까지 승부가 갈리지 않았어. 다음 경기는 꼭 잡자.':win?r58Line('win',['이겼다! 다 같이 만든 승리야.','좋았어! 오늘 경기의 흐름을 기억하자.','다음 경기에서도 이렇게 해보자.']):r58Line('loss',['졌어. 오늘 놓친 기회를 다시 돌아보자.','아쉽지만 다음 경기는 아직 남았어.','다음 경기에서는 같은 실수를 줄이자.']);
+ const body=r58Score()+r58Actor(0,n,current.seriesLabel||'경기 종료',line)+'<div class="r58-note">'+info+'</div><details class="r58-records"><summary>경기 상세 기록</summary>'+matchBoxScore()+'</details>';
+ r58Board(draw?'DRAW · 무승부':win?'VICTORY · 승리':'DEFEAT · 패배',current.seriesLabel||'GAME SET',body,[[current.r58ClosedKey?'시리즈 결산':'계속',r58AfterGame]],'r58-result '+(win?'win':draw?'draw':'loss'));
 }
 
 boot().catch(e=>id('panel').textContent='경기장 로딩 실패 · '+e.message);
