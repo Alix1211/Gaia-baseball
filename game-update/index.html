@@ -1,4 +1,4 @@
-<!doctype html><html lang="ko"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover"><title>GAIA 야구 · R58 시즌 연출</title><style>
+<!doctype html><html lang="ko"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover"><title>GAIA 야구 · R58A 경기 연출</title><style>
 *{box-sizing:border-box}body{margin:0;background:#0b1620;color:#fff;font:600 clamp(12px,1.8vw,19px) system-ui,sans-serif}main{height:100dvh;position:relative;overflow:hidden;touch-action:none}canvas{width:100%;height:100%;object-fit:contain}button{font:inherit;color:inherit;background:#172d3bec;border:1px solid #718790;border-radius:9px;padding:.55em .85em;min-height:40px;cursor:pointer}button:active{background:#a12946}#score,#info,#pad,#acts,#pause,#toast{position:absolute}#score{left:2%;top:2%;background:#10222dea;padding:8px 14px;border-left:4px solid #eac47a;border-radius:4px}#info{left:2%;top:calc(2% + 2.7em);background:#10222dd9;padding:4px 9px;font-size:.82em}#pause{right:2%;top:2%}#pad{bottom:max(3%,env(safe-area-inset-bottom));left:3%;width:clamp(76px,17vh,125px);aspect-ratio:1;border:2px solid #ffffff8c;background:#13283f88;border-radius:50%;display:grid;place-items:center;touch-action:none}#knob{width:43%;height:43%;border-radius:50%;background:#e0edf6bb;pointer-events:none}#acts{right:2%;bottom:4%;max-width:52%;display:flex;flex-wrap:wrap;gap:5px;justify-content:flex-end}#acts button:first-child{background:#9a314c}#toast{top:17%;width:100%;text-align:center;pointer-events:none;text-shadow:0 2px 5px #000;font-weight:850;color:#ffedbd}#overlay{position:absolute;inset:0;background:#081723b8;display:grid;place-items:center}#overlay[hidden]{display:none}article{max-height:92dvh;overflow:auto;width:min(620px,90vw);background:#132430f5;border-top:4px solid #eac47a;padding:clamp(16px,3vw,32px);border-radius:12px}h1{margin:0 0 .25em;font-size:1.8em}p{line-height:1.55;margin:.6em 0}small{color:#c2d6e1}#roster{display:grid;grid-template-columns:repeat(3,1fr);gap:.3em;margin:1em 0;font-size:.83em}#overlay button{margin:3px}#splash{color:#efc783;letter-spacing:.1em;font-size:.75em}
 #info{border-radius:3px;line-height:1.55}#info b{letter-spacing:2px;color:#f2c36d}#pitchRead{position:absolute;right:2%;top:calc(2% + 48px);text-align:right;color:#fff;background:#10222deb;border-right:3px solid #d6b273;padding:.35em .65em;font-variant-numeric:tabular-nums}#pitchRead:empty,#callout:empty{display:none}#callout{position:absolute;left:50%;bottom:15%;transform:translateX(-50%);background:linear-gradient(100deg,#152a37fa,#193441ef);border-left:4px solid #edbe75;padding:.6em 1.25em;box-shadow:0 4px 18px #0005;text-align:center;pointer-events:none;min-width:23%;white-space:nowrap}#callout strong{display:block;font-size:1.38em}#callout small{display:block;margin:.22em 0}.line{border-collapse:collapse;margin:.6em auto}.line td,.line th{padding:.16em .48em;text-align:center}.line th{color:#e5bd78}#toast{top:25%}#panel:has(.locker){width:min(880px,96vw);max-width:96vw;max-height:94dvh;overflow:auto;text-align:left;padding:clamp(10px,2vw,24px);box-sizing:border-box;background:#11232f;color:#f6f3e9}
 #panel:has(.locker) h1{margin:.15em 0 .35em}
@@ -396,6 +396,18 @@ main{--gaia-frame:url("data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAhgAAABYCAY
 /* R42 record details */
 .hud-record{display:block;font-size:.73em!important;line-height:1.35;letter-spacing:0!important;white-space:nowrap;font-variant-numeric:tabular-nums}.record-section{margin-top:.8em;padding-top:.45em;border-top:1px solid #a38bea}.record-section h3{font-size:.93em;color:#ffe39f;margin:.4em 0}.record-select{display:flex;gap:4px;flex-wrap:wrap;margin:.4em 0}.record-select select{font-size:.72em!important;min-height:30px!important;max-width:100%;padding:.2em}.record-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:3px}.record-grid div{padding:.35em .2em;background:#251f49;border:1px solid #63588f;text-align:center;border-radius:4px;min-width:0}.record-grid small{display:block;font-size:.66em;white-space:normal;color:#d8c8f0}.record-grid b{font-size:1.02em;color:#ffdf9c;font-variant-numeric:tabular-nums}.match-records{max-height:53dvh;overflow:auto;text-align:left}.match-records h3{margin:.45em 0;color:#ffe39f}.record-table{width:100%;font-size:clamp(10px,1.6vw,16px);white-space:nowrap}.record-table td:first-child,.record-table th:first-child{text-align:left}.record-table th,.record-table td{padding:.18em .28em}.record-table tbody tr:nth-child(even){background:#24334f}
 .r49-game-end{display:block;width:min(200px,30vw);height:auto;margin:0 auto .2em;animation:r49End .65s cubic-bezier(.18,.8,.25,1.25) both}@keyframes r49End{from{transform:scale(.5);opacity:0}to{transform:scale(1);opacity:1}}#gameRoot.r49-graphic #callout,#gameRoot.r49-graphic #toast{visibility:hidden}
+/* R58A: dialogue stays on the existing field; pause only the simulation clock. */
+#r58Live{position:absolute;inset:0;z-index:12;background:transparent;touch-action:none;cursor:pointer;overflow:hidden;isolation:isolate}
+#r58Live[hidden]{display:none!important}
+#r58Live .r58-field-dialogue{position:absolute;left:22%;right:12%;bottom:4%;min-height:17%;display:flex;flex-direction:column;justify-content:center;padding:.65em 1em .62em 1.15em;color:#fff;background:linear-gradient(110deg,#141c33f2,#312543eb 75%,#151e32f2);border:1px solid #c8a7c9;border-left:4px solid #e6b880;border-radius:6px;box-shadow:0 4px 22px #0007;font-size:clamp(12px,1.62vw,22px);animation:r58LiveFade .18s ease-out}
+#r58Live .r58-field-portrait{position:absolute;left:1%;bottom:0;width:25%;height:49%;object-fit:contain;object-position:center bottom;filter:drop-shadow(0 3px 8px #0009);animation:r58LivePortrait .2s ease-out;pointer-events:none}
+#r58Live .r58-field-heading{display:flex;align-items:center;gap:.65em;flex-wrap:wrap;line-height:1.15;margin-bottom:.25em}
+#r58Live .r58-field-heading strong{color:#ffdfab;font-size:1.05em}#r58Live .r58-field-heading small{font-size:.73em;color:#d9c7e6}
+#r58Live p{margin:0;line-height:1.42;word-break:keep-all;overflow-wrap:anywhere;font-weight:700}
+#r58Live .r58-field-caption{font-size:.68em;margin-top:.35em;color:#e6d6c0}
+#gameRoot.r58-dialogue-on #pad,#gameRoot.r58-dialogue-on #acts,#gameRoot.r58-dialogue-on #releaseControl,#gameRoot.r58-dialogue-on #callout{visibility:hidden}
+@keyframes r58LiveFade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}@keyframes r58LivePortrait{from{opacity:0;transform:translateX(-12px)}to{opacity:1;transform:translateX(0)}}
+@media(max-height:420px){#r58Live .r58-field-dialogue{padding:.4em .65em;bottom:3%;right:7%}#r58Live .r58-field-portrait{height:54%}}
 /* R58: cinematic broadcast boards, landscape-first; existing menu and game untouched. */
 #panel:has(.r58-board){width:min(98vw,1440px);max-width:none;height:min(96dvh,900px);max-height:none;padding:0;border:1px solid #d3b3ee;border-radius:12px;border-image:none;overflow:hidden;background:#13182e;text-align:left;box-shadow:0 15px 55px #000c}
 #panel:has(.r58-board)>#splash,#panel:has(.r58-board)>h1{display:none}
@@ -406,7 +418,7 @@ main{--gaia-frame:url("data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAhgAAABYCAY
 main:has(.r58-board){touch-action:pan-y}.r58-brief-clubs .club-portrait{object-fit:contain;object-position:center top}.r58-award-line{font-size:.87em;line-height:1.4;margin:.25em 0 .1em;padding:.32em .45em;background:#10192ecc;border-radius:4px;color:#f5e3cb;word-break:keep-all}.r58-award-art{height:20dvh}.r58-recap .r58-content{gap:.3em}.r58-recap-info .r58-metrics span{padding:.25em .45em}
 @media(max-height:620px){.r58-board{gap:.3em;padding:.45em}.r58-logo{height:6dvh}.r58-board h2{font-size:clamp(19px,2.8vw,32px)}.r58-recap .r58-award-art{height:19dvh}.r58-recap .r58-gamecell{padding:.2em}.r58-recap-info .r58-metrics{gap:.2em}.r58-brief .r58-actor{min-height:18dvh}.r58-brief-clubs .club-card{height:19dvh}}
 
-</style><main id="gameRoot"><canvas id="cv" width="1600" height="900"></canvas><div id="score"></div><div id="info"></div><button id="pause">Ⅱ</button><div id="toast"></div><div id="pitchRead"></div><div id="callout"></div><div id="playerBanner" aria-live="polite"></div><div id="broadcastCaption" hidden role="status" aria-live="polite"><span class="broadcast-role"></span><span class="broadcast-text"></span></div><div id="catcherSign"></div><div id="pad"><div id="knob"></div></div><div id="acts"></div><div id="releaseControl" hidden><span id="releaseLabel">릴리스</span><span id="releaseTrack" aria-hidden="true"><span id="releaseZone"></span><span id="releaseMarker"></span></span></div><div id="overlay"><article id="panel">경기장 준비 중…</article></div></main><style>
+</style><main id="gameRoot"><canvas id="cv" width="1600" height="900"></canvas><div id="score"></div><div id="info"></div><button id="pause">Ⅱ</button><div id="toast"></div><div id="pitchRead"></div><div id="callout"></div><div id="playerBanner" aria-live="polite"></div><div id="broadcastCaption" hidden role="status" aria-live="polite"><span class="broadcast-role"></span><span class="broadcast-text"></span></div><div id="catcherSign"></div><div id="pad"><div id="knob"></div></div><div id="acts"></div><div id="releaseControl" hidden><span id="releaseLabel">릴리스</span><span id="releaseTrack" aria-hidden="true"><span id="releaseZone"></span><span id="releaseMarker"></span></span></div><div id="r58Live" hidden role="status" aria-live="polite"></div><div id="overlay"><article id="panel">경기장 준비 중…</article></div></main><style>
 /* R54: goods gallery. Reset inherited modal article geometry inside product tiles. */
 .goods-stage{width:100%;max-width:1600px;box-sizing:border-box;margin:auto;padding:clamp(8px,1.4vw,22px);padding-bottom:clamp(20px,5vh,48px)}
 .goods .screen-heading{margin-bottom:.35em}
@@ -904,8 +916,8 @@ function enterBatter(){
 }
 function lineTable(){let row=(v,tag)=>'<tr>'+v.map(x=>'<'+tag+'>'+x+'</'+tag+'>').join('')+'</tr>';let start=Math.max(1,S.inning-5),innings=Array.from({length:S.inning-start+1},(_,i)=>start+i);return '<table class="line">'+row(['',...innings,'R','H','E'],'th')+[0,1].map(tm=>row([teamData(tm).name,...innings.map(i=>S.lines[tm][i-1]??(i===S.inning&&tm===S.half?S.score[tm]-S.halfRuns:'–')),S.score[tm],S.hits[tm],S.errors?.[tm]||0],'td')).join('')+'</table>'}
 function ready(){S.baseAction=null;S.stealPlan=null;S.baseSprintAt=-99;S.fx=null;S.fieldPose=null;S.hrView=null;S.pitchCelebrate=null;S.comebackFX=null;phase('ready');relayMode=false;aim=[0,0];swing=null;throwChoice=0;runExtra=false;wing=0;validPitchPick();kind=pitchPick;S.runs=[];S.ball=null;S.swingAim=null;S.contactRead='';S.releaseRead='';S.manualBatAim=false}
-function panel(title,body,buttons){blocked=true;stopMatchSounds();syncMusic();jet=null;stick=[0,0];id('overlay').hidden=false;let p=id('panel');p.innerHTML='<div id="splash">GAIA BASEBALL GIRLS</div><h1>'+title+'</h1>'+body;for(const [label,fn] of buttons){let b=document.createElement('button');b.textContent=label;b.onclick=fn;p.append(b)}}
-function resume(){blocked=false;lastFrame=0;id('overlay').hidden=true;syncMusic();syncStadiumNoise();sync()}
+function panel(title,body,buttons){r58CloseLive();blocked=true;stopMatchSounds();syncMusic();jet=null;stick=[0,0];id('overlay').hidden=false;let p=id('panel');p.innerHTML='<div id="splash">GAIA BASEBALL GIRLS</div><h1>'+title+'</h1>'+body;for(const [label,fn] of buttons){let b=document.createElement('button');b.textContent=label;b.onclick=fn;p.append(b)}}
+function resume(){r58CloseLive();blocked=false;lastFrame=0;id('overlay').hidden=true;syncMusic();syncStadiumNoise();sync()}
 const pitcherSlots=[9,10,11];
 const pitcherProfiles=[
   {control:.80, velocity:.72, stamina:.90, best:0, note:'균형형. 직구가 주무기이며 여러 이닝을 맡기 좋습니다.'},
@@ -1030,7 +1042,7 @@ function locker(){
  id('backRoster').onclick=()=>{swapSlot=null;playersPage()};
 }
 function pause(){
- if(blocked||!S)return;
+ if(blocked||r58LiveUntil||!S)return;
  const mine=own();
  const bullpen=userDef()&&S.phase==='ready'?pitcherSlots.filter(n=>!S.used[mine].includes(n)):[];
  const score=[0,1].map(side=>'<div>'+artTag(teamData(side).logo)+'<span>'+teamData(side).name+'</span><strong>'+
@@ -1124,8 +1136,8 @@ function sync(){
   button.className=style;
   button.innerHTML=(icon==null?'':ico(icon))+'<span>'+label+'</span>';
   if(pressed!==undefined)button.setAttribute('aria-pressed',pressed);
-  button.onpointerdown=e=>{if(e.button!==0)return;e.preventDefault();if(!blocked){f();sync()}};
-  button.onclick=e=>{if(e.detail===0&&!blocked){f();sync()}};
+  button.onpointerdown=e=>{if(e.button!==0)return;e.preventDefault();if(!blocked&&!r58LiveUntil){f();sync()}};
+  button.onclick=e=>{if(e.detail===0&&!blocked&&!r58LiveUntil){f();sync()}};
   a.append(button);
   return button;
  }
@@ -1153,7 +1165,7 @@ function sync(){
  }
 }
 function pad(e){let r=id('pad').getBoundingClientRect(),x=(e.clientX-r.left-r.width/2)/(r.width*.47),y=(e.clientY-r.top-r.height/2)/(r.height*.47),m=Math.max(1,Math.hypot(x,y));stick=[x/m,y/m];if(S&&userBat()&&['ready','wind','flight'].includes(S.phase)&&Math.hypot(...stick)>.16)S.manualBatAim=true;id('knob').style.transform='translate('+stick[0]*42+'%,'+stick[1]*42+'%)'}
-id('pad').onpointerdown=e=>{if(blocked)return;jet=e.pointerId;e.target.setPointerCapture(jet);pad(e)};id('pad').onpointermove=e=>{if(jet===e.pointerId)pad(e)};id('pad').onpointerup=id('pad').onpointercancel=()=>{jet=null;stick=[0,0];id('knob').style.transform=''};
+id('pad').onpointerdown=e=>{if(blocked||r58LiveUntil)return;jet=e.pointerId;e.target.setPointerCapture(jet);pad(e)};id('pad').onpointermove=e=>{if(jet===e.pointerId)pad(e)};id('pad').onpointerup=id('pad').onpointercancel=()=>{jet=null;stick=[0,0];id('knob').style.transform=''};
 function startPitch(){if(S.phase!=='ready')return;
  if(!userDef()&&!S.pickoffUsed&&(S.baseActionCount||0)<3&&pickoffBase()&&Math.random()<(S.stealPlan?.from? .10:.018)){startPickoff(S.stealPlan?.from||pickoffBase());return;}
  if(!userBat()&&!S.stealPlan&&(S.baseActionCount||0)<3){const b=stealBase();if(b&&Math.random()<.035+.045*grade(S.bases[b])[2])planSteal(b,true);}
@@ -1190,7 +1202,7 @@ function syncRelease(){
   id('releaseMarker').style.left=clamp((S.pitch.release??releasePos())/.95)*100+'%';
 }
 function releaseTap(){
-  if(blocked||!S||S.phase!=='wind'||!userDef()||S.pitch.release!==null)return;
+  if(blocked||r58LiveUntil||!S||S.phase!=='wind'||!userDef()||S.pitch.release!==null)return;
   S.pitch.release=releasePos();
   syncRelease();
 }
@@ -1786,7 +1798,7 @@ function over(){const ours=S.score[own()],theirs=S.score[1-own()];S.lines[S.half
  announce(ours===theirs?'draw':ours<theirs?'loss':current.walkoff?'walkoff':'win',4,true);
 }
 function summaryForResult(){return league[current.opponent].name+' '+S.score[current.away?1:0]+' : '+S.score[current.away?0:1]+' 가이아 레드'}
-function tick(dt){if(r58MaybeFreeze())return;clock+=dt;S.t+=dt;let k=S.phase;if(k!=='live'&&(!userDef()||k==='ready')&&(!userBat()||swing===null)){let v=userBat()?5.6:4.05;let mx=userDef()?2.45*oldZone.x/zoneSize.bat.x:2.45,my=userDef()?1.65*oldZone.y/zoneSize.bat.y:2.05;aim[0]=between(aim[0]+stick[0]*dt*v*(userDef()?-1:1),-mx,mx);aim[1]=between(aim[1]+stick[1]*dt*v,-my,my)}
+function tick(dt){if(r58LiveUntil||r58MaybeFreeze())return;clock+=dt;S.t+=dt;let k=S.phase;if(k!=='live'&&(!userDef()||k==='ready')&&(!userBat()||swing===null)){let v=userBat()?5.6:4.05;let mx=userDef()?2.45*oldZone.x/zoneSize.bat.x:2.45,my=userDef()?1.65*oldZone.y/zoneSize.bat.y:2.05;aim[0]=between(aim[0]+stick[0]*dt*v*(userDef()?-1:1),-mx,mx);aim[1]=between(aim[1]+stick[1]*dt*v,-my,my)}
 if(k==='flight'&&userBat()&&!power&&!S.manualBatAim&&swing===null){const p=S.pitch,u=clamp(S.t/p.secs);if(u>=.48){const strength=clamp((u-.48)/.22);const tx=between(p.x,-1.05,1.05)*strength*.88,ty=between(p.z,-1.05,1.05)*strength*.88;const a=1-Math.exp(-dt*15);aim[0]=mix(aim[0],tx,a);aim[1]=mix(aim[1],ty,a)}}
 if(k==='walkup'&&S.t>=1.7)ready();else if(k==='change'&&S.t>=2.6)next();else if(k==='ready'&&!userDef()&&S.t>1.0)startPitch();else if(k==='wind'&&S.t>=.95)launch();else if(k==='flight'){let p=S.pitch;if(!userBat()&&!p.cpuPlanned&&S.t>=p.secs*.60)planCpuSwing(p);if(!userBat()&&p.chase&&S.t>=p.cpuTime&&swing===null){swing=clock;S.swingAim=p.cpuAim}if(S.t>=p.secs)judge()}else if(k==='live')live(dt);else if(k==='result'&&S.t>(S.pa?1.65:.88))next()}
 function proj(p){let d=1+.054*p.y/2;return [800+32.3*p.x/d,(812+1.36*p.y)/d]}
@@ -1886,7 +1898,7 @@ function drawCut(){
   C.drawImage(im,-w/2,-h/2,w,h);C.restore();
 }
 function render(){if(!S)return;if(S.phase==='change'){sceneBG('field',1.025,800,450);C.restore()}else if(S.phase==='live'||S.phase==='result'&&S.ball)diamond();else drawPitch();drawGameFX();drawCut();sync()}
-function frame(now){let dt=lastFrame?Math.min(.09,(now-lastFrame)/1000):0;lastFrame=now;if(!blocked){acc+=dt;while(acc>=1/120&&!blocked){tick(1/120);acc-=1/120}render()}updateSubtitle();requestAnimationFrame(frame)}
+function frame(now){let dt=lastFrame?Math.min(.09,(now-lastFrame)/1000):0;lastFrame=now;if(r58LiveUntil&&now>=r58LiveUntil){r58CloseLive();dt=0;}if(!blocked){if(!r58LiveUntil){acc+=dt;while(acc>=1/120&&!blocked&&!r58LiveUntil){tick(1/120);acc-=1/120}if(r58LiveUntil)acc=0;}render()}updateSubtitle();requestAnimationFrame(frame)}
 const league=[
   {
     "code": "RED",
@@ -2927,7 +2939,7 @@ function recordPitch(side,n,p,load,prior){
 }
 
 // R58: presentation state is independent of baseball RNG and growth.
-let r58Seed=0x58bace, r58LastLines={};
+let r58Seed=0x58bace, r58LastLines={},r58LiveUntil=0;
 function r58Pick(a){r58Seed=(Math.imul(r58Seed,1664525)+1013904223)>>>0;return a[r58Seed%a.length];}
 function r58Line(key,lines){const pool=lines.filter(x=>x!==r58LastLines[key]);return r58LastLines[key]=r58Pick(pool.length?pool:lines);}
 function r58Rank(){return orderTeams().findIndex(r=>r.i===0)+1;}
@@ -2939,10 +2951,21 @@ function r58Board(title,kicker,body,actions,extra=''){
 }
 function r58Enabled(){return playing&&current&&mode!=='practice'&&control!=='auto';}
 function r58Score(){return '<div class="r58-score">'+[0,1].map(i=>'<div>'+artTag(league[statTeam(i)].logo)+'<span>'+league[statTeam(i)].name+'</span><strong>'+S.score[i]+'</strong></div>').join('<em>:</em>')+'</div>';}
+function r58CloseLive(){
+ if(!r58LiveUntil)return;
+ r58LiveUntil=0;acc=0;
+ const layer=id('r58Live');layer.hidden=true;layer.replaceChildren();layer.onclick=null;
+ id('gameRoot').classList.remove('r58-dialogue-on');
+}
 function r58Freeze(title,t,n,line,caption=''){
- if(!r58Enabled())return;
- const kickoff=S.inning+'회 '+(S.half?'말':'초');
- r58Board(title,kickoff+' · '+teamData(S.half).name+' 공격',r58Score()+r58Actor(t,n,caption,line),[['경기 계속',resume]],'r58-live');
+ if(!r58Enabled()||blocked)return;
+ const layer=id('r58Live'),club=league[t];
+ jet=null;stick=[0,0];id('knob').style.transform='';
+ layer.innerHTML='<div class="r58-field-dialogue"><div class="r58-field-heading"><strong>'+club.players[n]+'</strong><small>'+title+' · '+club.name+' · '+positions[n]+'</small></div><p>'+line+'</p><div class="r58-field-caption">'+caption+'</div></div>'+artTag(r58SceneArt(t,n),'r58-field-portrait');
+ layer.hidden=false;id('gameRoot').classList.add('r58-dialogue-on');
+ // Timed release; tap to skip. Never call panel/resume or change audio state.
+ r58LiveUntil=performance.now()+Math.max(2200,Math.min(4200,1100+line.length*55));
+ layer.onclick=e=>{e.stopPropagation();r58CloseLive();};
 }
 function r58Inning(end=false){
  if(!r58Enabled())return;
