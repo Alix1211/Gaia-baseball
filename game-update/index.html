@@ -388,28 +388,6 @@ main{--gaia-frame:url("data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAhgAAABYCAY
 @media(orientation:portrait){.locker-layout{grid-template-columns:1fr}.pause-screen{grid-template-columns:1fr}.pause-logo{height:8dvh}}
 
 
-#fullscreenToggle{
- position:absolute;z-index:12;left:max(1.8%,env(safe-area-inset-left));bottom:max(2%,env(safe-area-inset-bottom));
- width:clamp(38px,5vw,57px);aspect-ratio:1;min-height:0;padding:0;display:grid;place-items:center;
- border:1px solid #ead4ff;border-radius:50%;background:linear-gradient(150deg,#594591,#201c52);
- color:#fff4fb;box-shadow:0 2px 7px #190b38a0;touch-action:manipulation;
-}
-main:has(#overlay[hidden]) #fullscreenToggle{
- left:auto;bottom:auto;top:max(2%,env(safe-area-inset-top));
- right:calc(max(2%,env(safe-area-inset-right)) + clamp(38px,5vw,57px) + 8px);
-}
-#fullscreenToggle:focus-visible{outline:2px solid #ffdf98;outline-offset:2px}
-.fullscreen-icon{width:53%;height:53%;position:relative;display:block}
-.fullscreen-icon i{position:absolute;width:38%;height:38%;border:2px solid currentColor}
-.fullscreen-icon i:nth-child(1){top:0;left:0;border-right:0;border-bottom:0}
-.fullscreen-icon i:nth-child(2){top:0;right:0;border-left:0;border-bottom:0}
-.fullscreen-icon i:nth-child(3){bottom:0;left:0;border-right:0;border-top:0}
-.fullscreen-icon i:nth-child(4){bottom:0;right:0;border-left:0;border-top:0}
-#fullscreenToggle[aria-pressed=true] .fullscreen-icon i{rotate:180deg}
-#fullscreenStatus{position:absolute;z-index:12;left:50%;bottom:9%;transform:translateX(-50%);
- width:max-content;max-width:85%;padding:.45em .7em;border-radius:7px;background:#29204fee;color:#fff}
-#fullscreenStatus:empty{display:none}
-main:fullscreen,main:-webkit-full-screen{width:100%;height:100%;background:#0b1620}
 
 /* R41: top broadcast subtitle, independent of audio. */
 #broadcastCaption{position:absolute;left:50%;top:var(--caption-top,14%);transform:translateX(-50%);width:min(76%,1020px);z-index:7;pointer-events:none;display:flex;align-items:center;gap:.7em;padding:.42em .72em;background:linear-gradient(105deg,#19162aed,#302044ed);border:1px solid #d5abd5;border-left:4px solid #e4bb72;border-radius:6px;box-shadow:0 2px 10px #0007;font-size:clamp(12px,1.5vw,20px);line-height:1.42;}
@@ -418,7 +396,7 @@ main:fullscreen,main:-webkit-full-screen{width:100%;height:100%;background:#0b16
 /* R42 record details */
 .hud-record{display:block;font-size:.73em!important;line-height:1.35;letter-spacing:0!important;white-space:nowrap;font-variant-numeric:tabular-nums}.record-section{margin-top:.8em;padding-top:.45em;border-top:1px solid #a38bea}.record-section h3{font-size:.93em;color:#ffe39f;margin:.4em 0}.record-select{display:flex;gap:4px;flex-wrap:wrap;margin:.4em 0}.record-select select{font-size:.72em!important;min-height:30px!important;max-width:100%;padding:.2em}.record-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:3px}.record-grid div{padding:.35em .2em;background:#251f49;border:1px solid #63588f;text-align:center;border-radius:4px;min-width:0}.record-grid small{display:block;font-size:.66em;white-space:normal;color:#d8c8f0}.record-grid b{font-size:1.02em;color:#ffdf9c;font-variant-numeric:tabular-nums}.match-records{max-height:53dvh;overflow:auto;text-align:left}.match-records h3{margin:.45em 0;color:#ffe39f}.record-table{width:100%;font-size:clamp(10px,1.6vw,16px);white-space:nowrap}.record-table td:first-child,.record-table th:first-child{text-align:left}.record-table th,.record-table td{padding:.18em .28em}.record-table tbody tr:nth-child(even){background:#24334f}
 .r49-game-end{display:block;width:min(200px,30vw);height:auto;margin:0 auto .2em;animation:r49End .65s cubic-bezier(.18,.8,.25,1.25) both}@keyframes r49End{from{transform:scale(.5);opacity:0}to{transform:scale(1);opacity:1}}#gameRoot.r49-graphic #callout,#gameRoot.r49-graphic #toast{visibility:hidden}
-</style><main id="gameRoot"><canvas id="cv" width="1600" height="900"></canvas><div id="score"></div><div id="info"></div><button id="pause">Ⅱ</button><div id="toast"></div><div id="pitchRead"></div><div id="callout"></div><div id="playerBanner" aria-live="polite"></div><div id="broadcastCaption" hidden role="status" aria-live="polite"><span class="broadcast-role"></span><span class="broadcast-text"></span></div><div id="catcherSign"></div><div id="pad"><div id="knob"></div></div><div id="acts"></div><div id="releaseControl" hidden><span id="releaseLabel">릴리스</span><span id="releaseTrack" aria-hidden="true"><span id="releaseZone"></span><span id="releaseMarker"></span></span></div><div id="overlay"><article id="panel">경기장 준비 중…</article></div><button type="button" id="fullscreenToggle" aria-label="전체화면" aria-pressed="false" title="전체화면"><span class="fullscreen-icon" aria-hidden="true"><i></i><i></i><i></i><i></i></span></button><span id="fullscreenStatus" role="status"></span></main><style>
+</style><main id="gameRoot"><canvas id="cv" width="1600" height="900"></canvas><div id="score"></div><div id="info"></div><button id="pause">Ⅱ</button><div id="toast"></div><div id="pitchRead"></div><div id="callout"></div><div id="playerBanner" aria-live="polite"></div><div id="broadcastCaption" hidden role="status" aria-live="polite"><span class="broadcast-role"></span><span class="broadcast-text"></span></div><div id="catcherSign"></div><div id="pad"><div id="knob"></div></div><div id="acts"></div><div id="releaseControl" hidden><span id="releaseLabel">릴리스</span><span id="releaseTrack" aria-hidden="true"><span id="releaseZone"></span><span id="releaseMarker"></span></span></div><div id="overlay"><article id="panel">경기장 준비 중…</article></div></main><style>
 /* R54: goods gallery. Reset inherited modal article geometry inside product tiles. */
 .goods-stage{width:100%;max-width:1600px;box-sizing:border-box;margin:auto;padding:clamp(8px,1.4vw,22px);padding-bottom:clamp(20px,5vh,48px)}
 .goods .screen-heading{margin-bottom:.35em}
@@ -1070,38 +1048,6 @@ function pause(){
  });
 }
 
-const fullScreenRoot=id('gameRoot'),fullscreenToggle=id('fullscreenToggle');
-const activeFullscreen=()=>document.fullscreenElement||document.webkitFullscreenElement;
-function syncFullscreen(){
- const active=activeFullscreen()===fullScreenRoot;
- const label=active?'전체화면 종료':'전체화면';
- fullscreenToggle.setAttribute('aria-pressed',String(active));
- fullscreenToggle.setAttribute('aria-label',label);
- fullscreenToggle.title=label;
-}
-let fullscreenStatusTimer;
-fullscreenToggle.onclick=async()=>{
- const status=id('fullscreenStatus');
- status.textContent='';
- try{
-  if(activeFullscreen()===fullScreenRoot){
-   const exit=document.exitFullscreen||document.webkitExitFullscreen;
-   if(!exit)throw Error();
-   await exit.call(document);
-  }else{
-   const enter=fullScreenRoot.requestFullscreen||fullScreenRoot.webkitRequestFullscreen;
-   if(!enter)throw Error();
-   await enter.call(fullScreenRoot);
-  }
-  syncFullscreen();
- }catch{
-  status.textContent='이 화면에서는 전체화면으로 전환할 수 없습니다.';
-  clearTimeout(fullscreenStatusTimer);
-  fullscreenStatusTimer=setTimeout(()=>{status.textContent=''},2600);
- }
-};
-document.addEventListener('fullscreenchange',syncFullscreen);
-document.addEventListener('webkitfullscreenchange',syncFullscreen);
 id('pause').setAttribute("aria-label","일시정지");id('pause').onclick=pause;document.addEventListener('visibilitychange',()=>{if(document.hidden)pause()});
 function summary(){return teamData(0).name+' '+S.score[0]+' : '+S.score[1]+' '+teamData(1).name+'　'+S.inning+'회'+(S.half?'말':'초')}
 function pitchHUD(){
@@ -1388,7 +1334,7 @@ function judge(){
 function battedType(loft){return loft<=5?'땅볼':loft<23?'라이너':loft<55?'뜬공':'팝플라이'}
 
 function runner(n,b,target){return {n,base:b,from:b,target,progress:0,speed:0,pos:{...B[b]},out:false,done:false,hitBase:0,tagUp:false}}
-function startLive(angle,speed,loft,quality=.55){S.fx=null;S.fieldPose=null;S.outFielder=null;S.flyCatcher=null;S.hrView=null;S.comebackFX=null;if(statsActive()&&S.pitch&&!S.pitch.statStrike){statLine(1-S.half,S.pitcher[1-S.half])['s'+kind]++;S.pitch.statStrike=true;}batSound(quality);phase('live');let a=angle*Math.PI/180,l=loft*Math.PI/180;S.ball={x:0,y:0,z:1,vx:Math.sin(a)*Math.cos(l)*speed,vy:Math.cos(a)*Math.cos(l)*speed,vz:Math.sin(l)*speed,bounced:false,loft,launchSpeed:speed,peak:1};S.original=S.bases.slice();S.errorCandidates=[];S.groundMuffTried=false;S.muffUntil=0;S.errorRun=false;S.batterFC=false;S.groundDP=false;S.lastOutInfo=null;S.runs=[runner(batterId(),0,1)];let forced=true;for(let b=1;b<=3;b++){if(S.bases[b]==null){forced=false;continue}S.runs.push(runner(S.bases[b],b,forced?b+1:b))}S.field=formation.map(([x,y,n],i)=>({...pt(x,y),n:i===0?S.pitcher[1-S.half]:n,i}));S.owner=null;S.throwing=null;S.caught=false;S.firstOut=false;S.captionCaughtBy=null;S.captionOuts=S.outs;S.scoreBefore=S.score[S.half];S.diveEnd=-1;S.diveReady=0;S.lastThrow=0;S.relayNext=0;S.lastContest=null;S.carryDest=0;S.attempted=new Set();S.runChoice=[];S.canHold=false;S.aiAt=0;relayMode=false;manual=0;zoomG=1.62;camX=800;camY=650;camStamp=clock;active=5;msg('인플레이')}
+function startLive(angle,speed,loft,quality=.55){S.fx=null;S.fieldPose=null;S.outFielder=null;S.flyCatcher=null;S.hrView=null;S.comebackFX=null;if(statsActive()&&S.pitch&&!S.pitch.statStrike){statLine(1-S.half,S.pitcher[1-S.half])['s'+kind]++;S.pitch.statStrike=true;}batSound(quality);phase('live');let a=angle*Math.PI/180,l=loft*Math.PI/180;S.ball={x:0,y:0,z:1,vx:Math.sin(a)*Math.cos(l)*speed,vy:Math.cos(a)*Math.cos(l)*speed,vz:Math.sin(l)*speed,bounced:false,loft,launchSpeed:speed,peak:1};S.original=S.bases.slice();S.loosePlan=null;S.errorCandidates=[];S.groundMuffTried=false;S.muffUntil=0;S.errorRun=false;S.batterFC=false;S.groundDP=false;S.lastOutInfo=null;S.runs=[runner(batterId(),0,1)];let forced=true;for(let b=1;b<=3;b++){if(S.bases[b]==null){forced=false;continue}S.runs.push(runner(S.bases[b],b,forced?b+1:b))}S.field=formation.map(([x,y,n],i)=>({...pt(x,y),n:i===0?S.pitcher[1-S.half]:n,i}));S.owner=null;S.throwing=null;S.caught=false;S.firstOut=false;S.captionCaughtBy=null;S.captionOuts=S.outs;S.scoreBefore=S.score[S.half];S.diveEnd=-1;S.diveReady=0;S.lastThrow=0;S.relayNext=0;S.lastContest=null;S.carryDest=0;S.attempted=new Set();S.runChoice=[];S.canHold=false;S.aiAt=0;relayMode=false;manual=0;zoomG=1.62;camX=800;camY=650;camStamp=clock;active=5;msg('인플레이')}
 // R37: automatic base running and throwing judgement
 const AI={safe:.25,cpu:.02,bord:-.50,thr:-.5};
 const throwTimeFrom=(p,f,bag)=>Math.max(.12,dist(p,bag)/(16+traits(f).arm*14));
@@ -1404,16 +1350,42 @@ function defenseTime(dest){const bag=B[dest];
  if(S.throwing){const t=S.throwing,recv=t.recv;const remaining=Math.max(0,t.len-t.t),pickup=Math.max(0,dist(recv,t.to)-gloveReach(recv))/fieldSpeed(recv),catchTime=Math.max(remaining,pickup);const at=t.via?t.to:t.target;
   if(!t.via&&t.dest===dest)return Math.max(catchTime,Math.max(0,dist(recv,bag)-baseTouch)/fieldSpeed(recv));
   const run=Math.max(0,dist(at,bag)-baseTouch)/fieldSpeed(recv),next=coverReceiver(recv,bag,S.field);return catchTime+.24+Math.min(run,Math.max(throwTimeFrom(at,recv,bag),Math.max(0,dist(next,bag)-baseTouch)/fieldSpeed(next)-catchTime));}
- const p=ballPoint();let best=99;
- for(const f of S.field){const tc=Math.max(p.t0,Math.max(0,reactionDelay(f)-S.t)+dist(f,p)/fieldSpeed(f));best=Math.min(best,tc+.24+throwTimeFrom(p,f,bag))}
- return best}
-function runnerTime(r,dest){const v=runnerMax(r),a=runnerAccel(r),v0=Math.min(v,Math.max(0,r.speed)),d=Math.max(0,(dest-r.base-r.progress)*27.43),acc=(v-v0)/a,accDist=(v+v0)*acc/2;return d<=accDist?(Math.sqrt(v0*v0+2*a*d)-v0)/a:acc+(d-accDist)/v;}
-function advanceMargin(r,d){return (userBat()?.65:.50)+(d===4?.30:0)+((S.owner||S.throwing?.dest===d)?.20:0);}
+ const plan=looseBallPlan();return plan.times[dest]-Math.max(0,S.t-plan.at);}
+// R56: time to intercept a moving ball, then carry/throw to each bag. Cached per AI slice.
+function looseBallPlan(){
+ const cached=S.loosePlan;if(cached&&cached.ball===S.ball&&S.t-cached.at<.10)return cached;
+ const b={...S.ball},times=[0,99,99,99,99],field=S.field.map(f=>({f,s:fieldSpeed(f),reach:gloveReach(f),reaction:Math.max(0,reactionDelay(f)+.22-S.t),skill:traits(f)}));
+ let first=Infinity,possibleFlyCatch=false;const step=.08;
+ for(let t=0;t<=8;t+=step){
+  if(t>0){ground(b,step);const radius=Math.hypot(b.x,b.y);if(radius>fenceRadius){const k=(fenceRadius-.2)/radius;b.x*=k;b.y*=k;b.vx*=-.32;b.vy*=-.32;b.vz=Math.min(b.vz,0);b.bounced=true;}}
+  if(t>first+.24)break;
+  for(const o of field){
+   if(!b.bounced&&b.z<2.65&&b.vz<3.6&&dist(o.f,b)<=t*o.s*1.45+o.reach+2.3)possibleFlyCatch=true;
+   const reach=o.reach*(1-clamp(Math.max(0,Math.hypot(b.vx,b.vy)-9)/30)*(.24+(1-o.skill.fielding)*.52));
+   if(b.z>=1.65+o.skill.fielding*.76||b.vz>=1.6+o.skill.fielding*1.85||dist(o.f,b)>Math.max(0,t-o.reaction)*o.s+reach)continue;
+   first=Math.min(first,t);
+   for(let d=1;d<=4;d++){
+    const bag=B[d],run=Math.max(0,dist(b,bag)-baseTouch)/o.s,recv=field.filter(x=>x!==o).reduce((a,x)=>Math.min(a,Math.max(0,dist(x.f,bag)-baseTouch)/x.s),99);
+    const throwTime=Math.max(throwTimeFrom(b,o.f,bag),recv-t,0);
+    times[d]=Math.min(times[d],t+.24+Math.min(run,throwTime));
+   }
+  }
+ }
+ if(!Number.isFinite(first)){for(const o of field){const t=o.reaction+Math.max(0,dist(o.f,b)-o.reach)/o.s+8;for(let d=1;d<=4;d++)times[d]=Math.min(times[d],t+.24+throwTimeFrom(b,o.f,B[d]));}}
+ return S.loosePlan={ball:S.ball,at:S.t,times,first,clearHit:!possibleFlyCatch&&!S.ball.bounced&&first>=flightTime(S.ball,0)-.001&&flightTime(S.ball,0)<1.6};
+}
+// Existing runners take a normal lead and rolling start once the ball is on the ground.
+// Do not grant this to the batter or to a runner tagging up after a fly catch.
+function safeContactRead(){return S.ball.bounced||S.captionOuts===2||(!S.owner&&!S.throwing&&looseBallPlan().clearHit);}
+function departureLead(r){return r.from>0&&r.base===r.from&&!r.progress&&!r.startedLeg&&!S.caught&&!S.baseAction&&safeContactRead()?2.4:0;}
+function departureSpeed(r){return departureLead(r)>0?3.2:0;}
+function runnerTime(r,dest){const v=runnerMax(r),a=runnerAccel(r),v0=Math.min(v,Math.max(0,r.speed,departureSpeed(r))),d=Math.max(0,(dest-r.base-r.progress)*27.43-departureLead(r)),acc=(v-v0)/a,accDist=(v+v0)*acc/2;return d<=accDist?(Math.sqrt(v0*v0+2*a*d)-v0)/a:acc+(d-accDist)/v;}
+function advanceMargin(r,d){const normal=r.from>0&&r.base===r.from&&d===r.from+1&&d<4&&!S.caught&&!S.owner&&!S.throwing&&safeContactRead();return (normal?.20:userBat()?.65:.50)+(d===4?.30:0)+((S.owner||S.throwing?.dest===d)?.20:0);}
 function autoRun(){
  if(!S.ball||S.t-(S.aiAt||0)<.1)return;S.aiAt=S.t;
  const b=S.ball,cpu=!userBat(),act=S.runs.filter(r=>!r.out&&!r.done).sort((x,y)=>y.from-x.from);
  if(S.caught){S.runChoice=[];S.canHold=false;for(const r of act){if(r.tagOption&&r.target===r.base&&!r.hold&&defenseTime(r.tagOption)-runnerTime(r,r.tagOption)>=AI.bord)S.runChoice.push({r,d:r.tagOption,m:0});if(r.target>r.base&&r.progress<.01)S.canHold=true;}return;}
- const ground=b.bounced||S.owner||S.throwing||S.captionOuts===2;
+ const ground=S.owner||S.throwing||safeContactRead();
  let cap=4,choices=[],canHold=false;
  for(const r of act){
   const forced=force(r),committed=r.progress>1e-6;
@@ -1546,7 +1518,7 @@ function throwFlight(f,target){
 }
 function runStep(dt){for(let r of [...S.runs].reverse()){
  if(r.out||r.done||r.base>=r.target)continue;
- if(!S.ball.bounced&&!S.caught&&!S.owner&&!S.throwing&&r.from>0&&S.captionOuts!==2)continue;
+ if(!S.caught&&!S.owner&&!S.throwing&&r.from>0&&!r.progress&&!safeContactRead())continue;
  let next=r.base+1;
  if(next<4&&S.runs.some(o=>o!==r&&!o.out&&!o.done&&o.base===next&&o.progress<.04))continue;
  if(!r.progress&&next>runnerLimit(r))continue;
@@ -1555,6 +1527,7 @@ function runStep(dt){for(let r of [...S.runs].reverse()){
  if(r.progress<=1e-6&&!force(r)&&!(r.pin>=next)&&defenseTime(next)-runnerTime(r,next)<advanceMargin(r,next)){
   r.target=r.base;r.speed=0;r.tagOption=0;continue;
  }
+ if(!r.progress&&!r.startedLeg){const lead=departureLead(r),speed=departureSpeed(r);r.progress=lead/27.43;r.speed=Math.max(r.speed,speed);r.startedLeg=true;}
  r.speed=Math.min(runnerMax(r),r.speed+runnerAccel(r)*dt);r.progress+=r.speed*dt/27.43;
  if(r.progress>.87&&r.slideAt==null&&(!userBat()||boostValue(r)>.08)&&defenseTime(next)-runnerTime(r,next)<.38)slideRunner(r);
  r.pos=pt(mix(B[r.base].x,B[next].x,clamp(r.progress)),mix(B[r.base].y,B[next].y,clamp(r.progress)));
