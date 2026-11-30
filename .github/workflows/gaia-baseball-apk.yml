@@ -48,12 +48,12 @@ jobs:
       - name: Verify APK and prepare download
         run: |
           mkdir -p dist
-          cp android-app/app/build/outputs/apk/release/app-release.apk dist/GAIA_BASEBALL_R49B.apk
-          "$ANDROID_HOME/build-tools/35.0.0/apksigner" verify --verbose --print-certs dist/GAIA_BASEBALL_R49B.apk
-          sha256sum dist/GAIA_BASEBALL_R49B.apk > dist/SHA256SUMS.txt
+          cp android-app/app/build/outputs/apk/release/app-release.apk dist/GAIA_BASEBALL_R55.apk
+          "$ANDROID_HOME/build-tools/35.0.0/apksigner" verify --verbose --print-certs dist/GAIA_BASEBALL_R55.apk
+          sha256sum dist/GAIA_BASEBALL_R55.apk > dist/SHA256SUMS.txt
       - uses: actions/upload-artifact@v4
         with:
-          name: GAIA_BASEBALL_R49B_APK
+          name: GAIA_BASEBALL_R55_APK
           path: dist/
           if-no-files-found: error
           retention-days: 30
