@@ -1,0 +1,39 @@
+name: Deploy R57D portrait mode consistency
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/deploy-r57d-once.yml']
+permissions:
+  contents: write
+jobs:
+  deploy:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - name: Apply and verify portrait mode update
+        run: |
+          test "$(git hash-object game-update/index.html)" = "bd548e3347560c3fcd4f654f665e41a08cc8473b"
+          python3 - <<'PY'
+          from pathlib import Path
+          p=Path('game-update/index.html')
+          s=p.read_text()
+          old="artTag(trainingFullBodies[n])"
+          assert s.count(old)==1
+          s=s.replace(old,"artTag(trainingArt)",1)
+          old=" uiPage('players','<div class=\"training-stage\">"
+          assert s.count(old)==1
+          s=s.replace(old," const trainingArt=originalPortraitMode?menuPortrait(team,n):trainingFullBodies[n];uiPage('players','<div class=\"training-stage\">",1)
+          assert s.count('artTag(redesign.uniforms[player])')==3
+          s=s.replace('artTag(redesign.uniforms[player])','artTag(menuPortrait(league[0],player))')
+          old='index===0?redesign.uniforms[team.featured[0]]:redesign.rivals[index-1]'
+          assert s.count(old)==1
+          s=s.replace(old,'index===0?menuPortrait(team,team.featured[0]):redesign.rivals[index-1]')
+          p.write_text(s)
+          PY
+          test "$(git hash-object game-update/index.html)" = "7192a237c112098c989865bf0ce2cd0619aa095b"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add game-update/index.html
+          git commit -m "Deploy R57D: consistent portrait mode selection"
+          git push origin HEAD:main
