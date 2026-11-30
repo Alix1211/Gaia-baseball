@@ -1,0 +1,31 @@
+name: Deploy R58B batting assist and home run
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/deploy-r58b-once.yml']
+permissions:
+  contents: write
+jobs:
+  deploy:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - name: Apply verified R58B update
+        run: |
+          test "$(git hash-object game-update/index.html)" = "e5d7fef74356ef7e9f843a8f334081c04fa618ba"
+          python3 - <<'PY'
+          from pathlib import Path
+          import base64,zlib,hashlib
+          b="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".encode()
+          assert hashlib.sha256(b).hexdigest()=="f321cd9457f484755b68f5563d165e2e06a224d062468ab8e105715e78ee32c1"
+          Path('/tmp/r58b.patch').write_bytes(zlib.decompress(base64.b64decode(b)))
+          PY
+          git apply --unidiff-zero --check /tmp/r58b.patch
+          git apply --unidiff-zero /tmp/r58b.patch
+          test "$(git hash-object game-update/index.html)" = "2a00b615a4119a63557728b72d8e7a7de4a3d949"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add game-update/index.html
+          git commit -m "Deploy R58B: optional batting assist and clear home-run bases"
+          git push origin HEAD:main
